@@ -50,6 +50,9 @@ def render(name: str, data: dict, *, base: str | None = None) -> str:
     values = {"<!--__HEAD__-->": head,
               "<!--__DATA__-->": f'<script id="site-data" type="application/json">{payload(data)}</script>',
               "<!--__KIT__-->": f"<script>\n{js}</script>"}
+    if "<!--__PAGE_SCRIPT__-->" in template:
+        page_script = (PAGES / f"{name}.js").read_text(encoding="utf-8")
+        values["<!--__PAGE_SCRIPT__-->"] = f"<script>\n{page_script}</script>"
     for key, value in values.items():
         if template.count(key) != 1:
             raise ValueError(f"site/pages/{name}.html must contain {key} exactly once")

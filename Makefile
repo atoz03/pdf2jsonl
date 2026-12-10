@@ -1,7 +1,7 @@
 PY      ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 BDC     := PYTHONPATH=src $(PY) -m breeding_contract.cli
 
-.PHONY: help venv check test acceptance generate diagram site dashboard dashboard-full network-demo rbl1 rbl1-aggregate rice-panel dashboard-rbl1 dashboard-panel reproduce readme-art release examples sample-pdf all
+.PHONY: help venv check test acceptance generate diagram site dashboard dashboard-full dashboard-network network-demo rbl1 rbl1-aggregate rice-panel dashboard-rbl1 dashboard-panel reproduce readme-art release examples sample-pdf all
 
 help:
 	@echo "make venv       create .venv with dev dependencies (uv, else venv+pip)"
@@ -11,8 +11,9 @@ help:
 	@echo "make generate   rebuild docs/generated from the catalog"
 	@echo "make diagram    export Chinese/English pipeline SVGs from the HTML diagram"
 	@echo "make site       build the eight-page Pages site into _site/ (overview, pipeline, walk-through, outputs, papers, importers, fields, contract)"
-	@echo "make dashboard  write the simplified phenotype-gene-population dashboard.html"
+	@echo "make dashboard  write the compact paper dashboard.html with cross-paper trait aggregation"
 	@echo "make dashboard-full  write the full paper dashboard.html (all records and tabs)"
+	@echo "make dashboard-network  write the phenotype-gene-population dashboard.html"
 	@echo "make network-demo  run the four-paper demo and rebuild dashboard.html"
 	@echo "make rbl1       build the RBL1 association/sequence case (PDF=path/to/qt2321j386.pdf)"
 	@echo "make rbl1-aggregate  add synthetic replication/conflict papers for the aggregate demo"
@@ -46,10 +47,13 @@ site:
 	PYTHONPATH=src $(PY) scripts/make_site.py --out _site
 
 dashboard:
-	$(PY) scripts/make_network_dashboard.py
+	$(PY) scripts/make_dashboard.py
 
 dashboard-full:
-	$(PY) scripts/make_dashboard.py
+	$(PY) scripts/make_dashboard.py --full
+
+dashboard-network:
+	$(PY) scripts/make_network_dashboard.py
 
 network-demo:
 	$(PY) scripts/make_network_demo.py

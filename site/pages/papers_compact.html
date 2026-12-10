@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文看板 · 提取记录与多文聚合</title>
+<!--__HEAD__-->
+<style>
+html { scrollbar-gutter: stable; }
+body:has(dialog[open]) { overflow: hidden; }
+.workspace { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 28px 44px; }
+.hero-actions, .actions, .tabs, .badges, .record-tools, .assoc-top, .graph-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hero-actions { margin-top: 18px; }
+.hero-actions .hero-meta { margin-top: 0; }
+.top-actions { margin-left: auto; }
+.stats, .agg-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+.stat { position: relative; overflow: hidden; padding: 15px 16px 14px; }
+.stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--tone, var(--brand)); }
+.stat:nth-child(3) { --tone: var(--info); }
+.stat:nth-child(4) { --tone: var(--gold); }
+.stat .label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.stat .label svg { color: var(--tone, var(--brand)); width: 16px; height: 16px; }
+.stat .num, .agg-summary .n { font-size: 30px; font-weight: 760; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat.good .num { color: var(--ok); }
+.stat .label, .agg-summary .l { font-size: 12.5px; color: var(--ink-2); font-weight: 560; }
+.stat .small { margin-top: 3px; }
+.paper-sidebar { position: sticky; top: calc(var(--header-h) + 16px); }
+.paper-list-card { overflow: hidden; }
+.paper-list-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.paper-search, .filter-select { display: block; width: calc(100% - 24px); margin: 8px 12px; }
+.paper-list { max-height: max(235px, calc(100vh - 285px)); overflow: auto; padding: 8px 10px; display: grid; align-content: start; gap: 8px; }
+.paper-item { display: grid; gap: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; text-align: left; color: var(--ink); min-width: 0; }
+.paper-item:hover { border-color: var(--line-2); box-shadow: var(--shadow-1); }
+.paper-item.active { border-color: var(--brand); background: var(--brand-soft); }
+.paper-item .t { font-size: 13px; font-weight: 650; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.paper-item .m, .small, .graph-legend { color: var(--ink-2); font-size: 12px; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); }
+.pager .btn { padding: 4px 8px; font-size: 12px; }
+.paper-main { min-width: 0; }
+.paper-head { padding: 18px 20px; }
+.paper-head h2 { font-size: 22px; overflow-wrap: anywhere; margin-bottom: 8px; }
+.paper-head .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink-2); font-size: 13px; }
+.paper-head .badges, .paper-head .actions { margin-top: 12px; }
+.tabs { margin-block: 16px; }
+.tabs .chip { font-size: 13px; }
+.tabs .chip[aria-selected="true"] { color: var(--brand-ink); background: var(--brand-soft); border-color: var(--brand-line); }
+.tabs .chip span { color: var(--ink-2); }
+.section-head.compact { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.section-head.compact h2 { font-size: 20px; }
+.section-head.compact p { font-size: 13px; }
+.assoc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 12px; align-items: start; }
+.assoc-card { display: grid; gap: 10px; padding: 14px; overflow-wrap: anywhere; }
+.assoc-card h3 { font-size: 16px; }
+.record-finding, .record-quote { margin: 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.record-finding.preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.context > div { padding: 6px 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.context small { display: block; color: var(--ink-2); }
+.context b { display: block; font-size: 12px; }
+.record-details { border-top: 1px solid var(--line); padding-top: 8px; }
+.record-details summary { color: var(--brand); font-weight: 600; cursor: pointer; }
+.record-details[open] { display: grid; gap: 8px; }
+.evidence-row { background: var(--gold-soft); padding: 7px 9px; border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; }
+.evidence-row q { display: block; color: var(--ink-2); font-size: 12.5px; }
+.locator { color: var(--ink-2); font-size: 12px; }
+.missing { display: flex; flex-wrap: wrap; gap: 5px; }
+.missing .tag { white-space: normal; }
+.link-button { background: none; border: 0; padding: 0; text-align: left; color: var(--brand); cursor: pointer; }
+.link-button:hover { text-decoration: underline; }
+.table-tools, .graph-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.table-wrap, .chart-scroll { overflow: auto; }
+.table-wrap { max-height: 620px; border: 0; margin: 0; }
+.table-card { overflow: hidden; }
+.table-card + .table-card, .qc-section { margin-top: 14px; }
+.table-card table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.table-card caption { padding: 10px 12px; font-weight: 650; text-align: left; }
+.table-card th { position: sticky; top: 0; background: var(--surface-2); color: var(--ink-2); text-align: left; }
+.table-card th, .table-card td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-card tr:last-child td { border-bottom: 0; }
+.table-card tr:hover td { background: var(--surface-2); }
+.tight { white-space: nowrap; }
+.mono { overflow-wrap: anywhere; }
+.empty-inline, .empty-cell { color: var(--ink-2); padding: 14px; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.checks .check { padding: 10px; }
+.problem { color: var(--clay); }
+.notes-list { padding-left: 20px; }
+.footer { margin-block: 20px 0; }
+dialog.aggregate-dialog { width: min(1184px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); color: var(--ink); box-shadow: var(--shadow-3); }
+dialog.aggregate-dialog::backdrop { background: rgba(12, 24, 20, .55); backdrop-filter: blur(4px); }
+.aggregate-dialog .overlay-head { position: sticky; top: 0; z-index: 3; display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 20px; }
+.overlay-head h2 { font-size: 22px; }
+.overlay-body { padding: 18px 20px; }
+.agg-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 12px; }
+.agg-summary .item { padding: 10px 14px; }
+.agg-summary .n { font-size: 23px; }
+.aggregate-grid { display: grid; grid-template-columns: 244px minmax(0, 1fr); align-items: start; gap: 12px; }
+.trait-index .paper-list { max-height: 460px; }
+.aggregate-result { min-width: 0; }
+.graph-card { margin-bottom: 10px; }
+.graph-legend { padding: 7px 12px; border-top: 1px solid var(--line); gap: 12px; }
+.graph-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+#paper-graph { display: block; width: 100%; min-width: 580px; }
+#paper-graph [data-graph-paper] { cursor: pointer; }
+#paper-graph [data-graph-paper]:hover .graph-label { fill: var(--brand); }
+.graph-label { fill: var(--ink); font-size: 13px; font-weight: 550; }
+.graph-year, .graph-header-label { fill: var(--ink-2); font-size: 11px; }
+.graph-year { text-anchor: end; }
+.graph-paper { fill: var(--brand); }
+.graph-line { stroke: var(--brand); stroke-opacity: .58; }
+.graph-trait { fill: var(--gold); }
+.graph-trait-box { fill: var(--gold-soft); stroke: var(--gold-line); }
+@media (max-width: 1000px) {
+  .workspace { grid-template-columns: 1fr; }
+  .paper-sidebar { position: static; }
+  .paper-list, .trait-index .paper-list { max-height: 250px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .stats, .agg-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aggregate-grid { grid-template-columns: 1fr; }
+  .overlay-body, .aggregate-dialog .overlay-head { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" id="dashboard-brand" href="#main"><span id="brand-logo"></span>
+    <span><b>论文看板</b><small>育种文献数据契约</small></span></a>
+  <div class="top-actions"><span class="ver" id="version-pill" hidden></span>
+    <button type="button" class="icon-btn" id="theme-switch" aria-label="深色模式" aria-pressed="false"></button></div>
+</div></header>
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <h1>论文记录与<em>多文聚合</em></h1>
+    <div class="hero-actions">
+      <button type="button" class="btn primary" data-open-aggregate>多文聚合 · <span id="agg-btn-count"></span> 篇论文</button>
+      <span class="hero-meta" id="hero-pills"></span>
+    </div>
+    <div class="stats" id="stats" aria-label="批次概览"></div>
+    <details id="scan-notes" hidden><summary>扫描提示</summary><ul class="notes-list" id="scan-items"></ul></details>
+  </section>
+  <noscript><p>启用 JavaScript 以查看文献看板。</p></noscript>
+  <div class="workspace">
+    <aside class="paper-sidebar" aria-label="论文列表">
+      <div class="card paper-list-card">
+        <div class="paper-list-head"><b>论文</b><span class="small" id="paper-count" aria-live="polite"></span></div>
+        <input id="paper-search" class="input paper-search" type="search" aria-label="检索论文" placeholder="搜索题名 / DOI / 性状 / 基因…">
+        <select id="year-filter" class="select filter-select" aria-label="发表年份"><option value="">全部年份</option></select>
+        <div class="paper-list" id="paper-list"></div>
+        <div class="pager" aria-label="论文分页">
+          <button class="btn" type="button" id="paper-prev">上一页</button>
+          <span class="small" id="paper-page"></span>
+          <button class="btn" type="button" id="paper-next">下一页</button>
+        </div>
+      </div>
+    </aside>
+    <div class="paper-main">
+      <div class="card paper-head" id="paper-head"></div>
+      <div class="paper-explorer" id="paper-explorer">
+        <nav class="tabs" id="tabs" role="tablist" aria-label="当前论文">
+          <button type="button" id="tab-records" data-tab="records" class="chip" role="tab" aria-controls="panel-records">提取记录 <span id="tab-a"></span></button>
+          <button type="button" id="tab-loci" data-tab="loci" class="chip" role="tab" aria-controls="panel-loci">位点与标记 <span id="tab-s"></span></button>
+          <button type="button" id="tab-evidence" data-tab="evidence" class="chip" role="tab" aria-controls="panel-evidence">原文证据 <span id="tab-e"></span></button>
+          <button type="button" id="tab-edges" data-tab="edges" class="chip" role="tab" aria-controls="panel-edges">图谱边 <span id="tab-t"></span></button>
+          <button type="button" id="tab-sources" data-tab="sources" class="chip" role="tab" aria-controls="panel-sources">来源清单</button>
+          <button type="button" id="tab-checks" data-tab="checks" class="chip" role="tab" aria-controls="panel-checks">校验</button>
+        </nav>
+        <section class="tab-panel" id="panel-records" role="tabpanel" aria-labelledby="tab-records" hidden>
+          <div class="section-head compact">
+            <div><h2>提取记录</h2><p id="record-count"></p></div>
+            <div class="record-tools">
+              <select class="select" id="record-filter" aria-label="记录类型"><option value="">全部记录类型</option></select>
+            </div>
+          </div>
+          <div class="assoc-grid" id="record-grid"></div>
+        </section>
+        <section class="tab-panel" id="panel-loci" role="tabpanel" aria-labelledby="tab-loci" hidden>
+          <div class="section-head compact"><div><h2>位点与标记</h2><p>查看记录中出现的基因、QTL、QTN 与标记。</p></div></div>
+          <div class="card table-card">
+            <div class="table-tools"><span class="small" id="loci-count"></span><input id="loci-filter" class="input" type="search" aria-label="过滤位点" placeholder="过滤名称 / 染色体 / 性状…"></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>记录类型</th><th>基因 / 位点 / 标记</th><th>染色体</th><th>性状</th><th>证据</th></tr></thead>
+              <tbody id="loci-body"></tbody>
+            </table></div>
+          </div>
+        </section>
+        <section class="tab-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+          <div class="section-head compact"><div><h2>原文证据</h2><p>逐条查看提取记录的引文和 PDF 页码。</p></div></div>
+          <div class="card table-card">
+            <div class="table-tools"><span class="small" id="evidence-count"></span><input id="evidence-filter" class="input" type="search" aria-label="过滤原文证据" placeholder="过滤原文 / 章节 / 页码…"></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>记录</th><th>定位</th><th>原文片段</th></tr></thead>
+              <tbody id="evidence-body"></tbody>
+            </table></div>
+          </div>
+        </section>
+        <section class="tab-panel" id="panel-edges" role="tabpanel" aria-labelledby="tab-edges" hidden>
+          <div class="section-head compact"><div><h2>图谱边</h2><p>按论文汇总提取记录中出现的性状，点击性状查看跨文来源。</p></div><span class="small" id="edge-count"></span></div>
+          <div class="card table-card"><div class="table-wrap"><table>
+            <thead><tr><th>论文</th><th>关系</th><th>性状</th><th>支持记录</th></tr></thead>
+            <tbody id="edge-body"></tbody>
+          </table></div></div>
+          <div class="card table-card" id="statement-table" hidden><div class="table-wrap"><table>
+            <caption>原记录中的结构化关系</caption>
+            <thead><tr><th>主语</th><th>关系</th><th>宾语</th><th>证据</th></tr></thead>
+            <tbody id="statement-body"></tbody>
+          </table></div></div>
+        </section>
+        <section class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+          <div class="section-head compact"><div><h2>来源清单</h2><p>本地 PDF、提取产物和输入组成。</p></div></div>
+          <div class="card table-card"><div class="table-wrap"><table>
+            <thead><tr><th>文件 / 标识</th><th>内容</th><th>来源或校验</th></tr></thead>
+            <tbody id="source-body"></tbody>
+          </table></div></div>
+
+        </section>
+        <section class="tab-panel" id="panel-checks" role="tabpanel" aria-labelledby="tab-checks" hidden>
+          <div class="section-head compact"><div><h2>校验结果</h2><p id="run-caption"></p></div></div>
+          <div class="checks" id="checks"></div>
+          <div id="check-notes"></div>
+          <div class="card table-card qc-section" id="warning-card" hidden><div class="table-wrap"><table>
+            <caption>校验提示</caption>
+            <thead><tr><th>代码</th><th>次数</th><th>说明示例</th></tr></thead>
+            <tbody id="warning-body"></tbody>
+          </table></div></div>
+          <div class="card table-card" id="rejected-card" hidden><div class="table-wrap"><table>
+            <caption>被拒绝的候选记录</caption>
+            <thead><tr><th>候选索引</th><th>阶段</th><th>代码</th><th>原因</th></tr></thead>
+            <tbody id="rejected-body"></tbody>
+          </table></div></div>
+        </section>
+      </div>
+      <div class="footer" id="footer"></div>
+    </div>
+  </div>
+</main>
+<dialog class="aggregate-dialog" id="aggregate-overlay" aria-labelledby="agg-title">
+  <div class="overlay-shell">
+    <div class="overlay-head">
+      <div><h2 id="agg-title">多文聚合 · 论文—性状关系图</h2>
+        <p class="small">按原记录中的性状名称聚合。点击论文或证据，回到支持记录与 PDF 原页。</p></div>
+      <button class="icon-btn" type="button" id="close-aggregate" aria-label="关闭多文聚合">×</button>
+    </div>
+    <div class="overlay-body">
+      <div class="agg-summary" id="aggregate-summary"></div>
+      <div class="aggregate-grid">
+        <aside class="card paper-list-card trait-index" aria-label="性状列表">
+          <div class="paper-list-head"><b>性状</b><span class="small" id="trait-count" aria-live="polite"></span></div>
+          <input id="trait-search" class="input paper-search" type="search" aria-label="搜索性状" placeholder="搜索性状…">
+          <select class="select filter-select" id="trait-filter" aria-label="性状范围">
+            <option value="shared">跨论文性状</option><option value="all">全部性状</option>
+          </select>
+          <div class="paper-list" id="trait-list"></div>
+          <div class="pager" aria-label="性状分页">
+            <button class="btn" type="button" id="trait-prev">上一页</button>
+            <span class="small" id="trait-page"></span>
+            <button class="btn" type="button" id="trait-next">下一页</button>
+          </div>
+        </aside>
+        <section class="aggregate-result" id="aggregate-result" aria-label="当前性状的来源">
+          <div class="card graph-card">
+            <div class="graph-head"><b id="trait-name"></b><span class="small" id="trait-members"></span></div>
+            <div class="chart-scroll"><svg id="paper-graph" role="group" aria-label="论文与性状关系图"></svg></div>
+            <div class="graph-legend"><span><i style="background:var(--brand)"></i>论文</span><span><i style="background:var(--gold)"></i>性状</span><span>连线表示论文的提取记录提及该性状</span></div>
+          </div>
+          <div class="card table-card trait-card">
+            <div class="graph-head"><b>论文与支持记录</b><span class="small" id="member-count"></span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>论文</th><th>年份</th><th>记录</th><th>原文证据</th></tr></thead>
+              <tbody id="trait-evidence-body"></tbody>
+            </table></div>
+            <div class="pager" aria-label="当前性状的论文分页">
+              <button class="btn" type="button" id="member-prev">上一页</button>
+              <span class="small" id="member-page"></span>
+              <button class="btn" type="button" id="member-next">下一页</button>
+            </div>
+          </div>
+        </section>
+        <p class="empty-inline" id="aggregate-empty" hidden>没有匹配的性状。</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+<!--__DATA__-->
+<!--__KIT__-->
+<!--__PAGE_SCRIPT__-->
+</body>
+</html>
