@@ -1,7 +1,7 @@
 """Repository consistency checks (run by CI via `bdc check --strict`).
 
 Guarantees that field definitions, generated schemas, releases, profiles, examples, mappings and the
-pdf2jsonl Skill never drift apart.
+BreedTrace Skill never drift apart.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .release import build_artifacts, changelog_date, load_index, verify_release
 from .sources import Sources, load_sources, meta_validate
 from .util import ContractError, load_json, load_yaml, parse_semver
 
-SKILL_DIR = Path("skills/pdf2jsonl")
+SKILL_DIR = Path("skills/breedtrace")
 
 
 @dataclass
@@ -397,9 +397,9 @@ def _load_skill(root: Path):
     scripts = str(root / SKILL_DIR / "scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
-    pkg = importlib.import_module("pdf2jsonl_skill")
-    rules = importlib.import_module("pdf2jsonl_skill.fill_rules")
-    brief = importlib.import_module("pdf2jsonl_skill.brief")
+    pkg = importlib.import_module("breedtrace_skill")
+    rules = importlib.import_module("breedtrace_skill.fill_rules")
+    brief = importlib.import_module("breedtrace_skill.brief")
     return pkg, rules, brief
 
 
@@ -408,7 +408,7 @@ def check_skill(root: Path, src: Sources) -> list[Finding]:
     err = lambda m: out.append(Finding("error", "skill", m))  # noqa: E731
     skill_md = root / SKILL_DIR / "SKILL.md"
     if not skill_md.exists():
-        return [Finding("error", "skill", "skills/pdf2jsonl/SKILL.md missing")]
+        return [Finding("error", "skill", "skills/breedtrace/SKILL.md missing")]
     try:
         pkg, rules, brief = _load_skill(root)
     except Exception as e:  # pragma: no cover - surfaced as a finding

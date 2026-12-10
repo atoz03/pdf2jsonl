@@ -80,7 +80,7 @@ def test_importers_are_shown_uniformly(site, root):
         assert sum(imp["status"].values()) == imp["leaves"] > 0 and imp["counts"]["records"] >= 1
         assert (root / imp["mapping_file"]).is_file() and (root / imp["input"]).is_file() and imp["sample"]["common"]["record_id"]
     gallery = embedded(page(site, "contract.html"))["gallery"]
-    assert {g["source"] for g in gallery} >= {"curated", "pdf2jsonl", "legacy", "omics", "merged"}
+    assert {g["source"] for g in gallery} >= {"curated", "breedtrace", "legacy", "omics", "merged"}
 
 
 def test_pipeline_page_counts_every_candidate_through_the_gates(site):

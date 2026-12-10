@@ -1,10 +1,10 @@
-// pdf2jsonl site kit: shell, language and theme, and the helpers every page shares (inlined by scripts/site_shell.py).
+// BreedTrace site kit: shell, language and theme, and the helpers every page shares (inlined by scripts/site_shell.py).
 "use strict";
 const K = (() => {
   const DATA = JSON.parse(document.getElementById("site-data").textContent);
   const SITE = DATA.site || {};
-  const store = { get: k => { try { return localStorage.getItem("pdf2jsonl." + k); } catch { return null; } },
-                  set: (k, v) => { try { localStorage.setItem("pdf2jsonl." + k, v); } catch { /* private mode */ } } };
+  const store = { get: k => { try { return localStorage.getItem("breedtrace." + k) ?? localStorage.getItem("pdf2jsonl." + k); } catch { return null; } },
+                  set: (k, v) => { try { localStorage.setItem("breedtrace." + k, v); } catch { /* private mode */ } } };
   let lang = store.get("lang") === "en" ? "en" : "zh";
   const T = (zh, en) => (lang === "en" && en != null ? en : zh);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -92,7 +92,7 @@ const K = (() => {
       : PAGES.map(p => `<a href="${p.href}"${p.key === page.key ? ' class="active" aria-current="page"' : ""}>${esc(T(p.zh, p.en))}</a>`).join("");
     const dark = document.documentElement.dataset.theme === "dark";
     return `<div class="wrap">
-      <a class="brand" href="${local ? esc(DATA.shell.self) : "index.html"}" aria-label="pdf2jsonl">${LOGO}<span><b>pdf2jsonl</b><small>${T("育种文献数据契约", "breeding-literature records")}</small></span></a>
+      <a class="brand" href="${local ? esc(DATA.shell.self) : "index.html"}" aria-label="BreedTrace">${LOGO}<span><b>BreedTrace</b><small>${T("育种文献数据契约", "breeding-literature records")}</small></span></a>
       <nav class="nav" id="nav" aria-label="${T("站点导航", "Site")}">${links}</nav>
       <div class="top-actions">
         ${SITE.version ? `<span class="ver" title="${T("数据契约版本", "Contract release")}">v${esc(SITE.version)}</span>` : ""}
@@ -103,11 +103,11 @@ const K = (() => {
       </div></div>`;
   }
   function footer() {
-    if (local) return `<div class="wrap"><div><a class="brand" href="${esc(DATA.shell.self)}">${LOGO}<span><b>pdf2jsonl</b><small>${T("本地论文看板", "Local paper dashboard")}</small></span></a>
+    if (local) return `<div class="wrap"><div><a class="brand" href="${esc(DATA.shell.self)}">${LOGO}<span><b>BreedTrace</b><small>${T("本地论文看板", "Local paper dashboard")}</small></span></a>
       <p>${T("由 make dashboard 根据仓库内的 PDF 和运行目录生成的快照，不入库。", "A snapshot of the PDFs and run directories in this repository, written by make dashboard; not committed.")}</p></div></div>`;
     const links = keys => keys.map(k => { const p = pageOf(k); return `<a href="${p.href}">${esc(T(p.zh, p.en))}</a>`; }).join("");
     return `<div class="wrap">
-      <div><a class="brand" href="index.html">${LOGO}<span><b>pdf2jsonl</b><small>${esc(SITE.name || "")}</small></span></a>
+      <div><a class="brand" href="index.html">${LOGO}<span><b>BreedTrace</b><small>${esc(SITE.name || "")}</small></span></a>
         <p>${T(`由数据契约 ${esc(SITE.version)} 的发布版本与仓库内示例生成（scripts/make_site.py）。示例论文与数据均为合成数据。`,
               `Generated from release ${esc(SITE.version)} of the contract and the checked-in examples by scripts/make_site.py. All example papers and data are synthetic.`)}</p></div>
       <div><h4>${T("了解", "Understand")}</h4>${links(["index", "pipeline", "demo", "outputs"])}</div>

@@ -10,7 +10,7 @@ from breeding_contract import ContractError, resolve_schema, validate_record
 from breeding_contract.runtime_schemas import runtime_errors
 from breeding_contract.util import sha256_file
 from breeding_contract.verify import VERDICTS, apply_file, apply_verdicts, build_tasks, tasks_file
-from pdf2jsonl_skill.pipeline import RunOptions, run
+from breedtrace_skill.pipeline import RunOptions, run
 
 from conftest import HEAT_CANDIDATES, HEAT_PDF, HEAT_SUPPLEMENT, read_jsonl, records_by_ref, run_bdc
 

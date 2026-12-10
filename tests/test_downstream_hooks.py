@@ -12,7 +12,7 @@ from breeding_contract.ids import normalize_text
 from breeding_contract.relations import find_span, negated, predicate_code, predicate_match, relation_context, \
     span_matches
 from breeding_contract.util import del_path, get_path, set_path
-from pdf2jsonl_skill.pipeline import RunOptions, run
+from breedtrace_skill.pipeline import RunOptions, run
 
 from conftest import EXAMPLE_CANDIDATES, EXAMPLE_PDF, read_jsonl, run_skill
 

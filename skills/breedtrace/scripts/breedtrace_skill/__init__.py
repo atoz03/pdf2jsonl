@@ -1,4 +1,4 @@
-"""pdf2jsonl Skill runtime: PDF -> atomic JSONL records that satisfy the repository data contract.
+"""BreedTrace Skill runtime: PDF -> atomic JSONL records that satisfy the repository data contract.
 
 The Skill defines *how* extraction runs; *what* the data means is resolved at runtime from the
 repository (releases/<version>/). Nothing here hard-codes field definitions: profiles declare roles and

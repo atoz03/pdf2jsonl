@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://breeding-contract.local/schemas/runtime/manifest.schema.json",
-  "title": "pdf2jsonl run manifest (<stem>.manifest.json)",
+  "title": "BreedTrace run manifest (<stem>.manifest.json)",
   "type": "object",
   "required": [
     "manifest_format",
@@ -174,7 +174,7 @@
       ],
       "properties": {
         "name": {
-          "const": "pdf2jsonl"
+          "enum": ["breedtrace", "pdf2jsonl"]
         },
         "version": {
           "type": "string"

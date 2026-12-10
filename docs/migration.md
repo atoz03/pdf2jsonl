@@ -133,7 +133,7 @@ The generated artifacts are checked in under `examples/migration/merged_v2/` and
 ```bash
 bdc bundle paper.jsonl                 # -> paper.bundle.json   (schemas/runtime/document_bundle.schema.json)
 bdc bundle paper.jsonl --legacy-v1     # -> paper.legacy_v1.json (validated against the legacy JSON Schema)
-pdf2jsonl paper.pdf ... --bundle       # writes the bundle next to the pipeline outputs
+breedtrace paper.pdf ... --bundle       # writes the bundle next to the pipeline outputs
 ```
 
 A **document_bundle** groups records by `source_id` and holds the following. It is a view and is never

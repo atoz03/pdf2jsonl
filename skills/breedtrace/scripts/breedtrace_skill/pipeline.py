@@ -156,7 +156,7 @@ def resolve_contract(version: str, profile_name: str, allow_unreleased: bool = F
     except ContractError as e:
         raise PipelineError(str(e)) from e
     if rc.name != SUPPORTED_CONTRACT:
-        raise PipelineError(f"contract {rc.name!r} is not supported by pdf2jsonl (expects {SUPPORTED_CONTRACT})")
+        raise PipelineError(f"contract {rc.name!r} is not supported by BreedTrace (expects {SUPPORTED_CONTRACT})")
     major = int(rc.version.split(".")[0])
     if major not in SUPPORTED_MAJORS:
         raise PipelineError(f"contract {rc.version} has major version {major}; this pipeline supports "
@@ -173,7 +173,7 @@ def resolve_contract(version: str, profile_name: str, allow_unreleased: bool = F
     missing = sorted(set(profile["fill_rules"]) - IMPLEMENTED_RULES)
     if missing:
         raise PipelineError(f"profile {profile_name} ({rc.version}) needs fill rules not implemented by "
-                            f"pdf2jsonl {PIPELINE_VERSION}: {', '.join(missing)}")
+                            f"BreedTrace {PIPELINE_VERSION}: {', '.join(missing)}")
     return rc, profile
 
 
@@ -682,7 +682,7 @@ def run(input_path: Path | str, opts: RunOptions) -> RunResult:
                     "fill_rules": profile["fill_rules"], "field_count": profile["counts"]["total"]},
         "input": {"file_name": input_path.name, "sha256": doc.sha256, "size_bytes": doc.size_bytes,
                   "media_type": doc.media_type, "page_count": doc.page_count, "parser": doc.parser},
-        "pipeline": {"name": "pdf2jsonl", "version": PIPELINE_VERSION, "contract_tooling": GENERATOR_VERSION},
+        "pipeline": {"name": "breedtrace", "version": PIPELINE_VERSION, "contract_tooling": GENERATOR_VERSION},
         "backend": backend.info(),
         "options": opts.cli_values(),
         "environment": _environment(),
@@ -750,7 +750,7 @@ def prepare(input_path: Path | str, opts: RunOptions, work_dir: Path | str | Non
         "contract": rc.identity(),
         "profile": profile["name"],
         "options": {**opts.cli_values(), **({"out_dir": str(Path(opts.out_dir).resolve())} if opts.out_dir else {})},
-        "pipeline": {"name": "pdf2jsonl", "version": PIPELINE_VERSION},
+        "pipeline": {"name": "breedtrace", "version": PIPELINE_VERSION},
     }
     (work / "request.json").write_text(dumps_json(request), encoding="utf-8")
     return work
@@ -766,7 +766,7 @@ def finalize(work_dir: Path | str, overrides: RunOptions | None = None, requeste
     work = Path(work_dir)
     req_file, cand_file = work / "request.json", work / "candidates.json"
     if not req_file.is_file():
-        raise PipelineError(f"{work}: no request.json (run `pdf2jsonl prepare` first)")
+        raise PipelineError(f"{work}: no request.json (run `breedtrace prepare` first)")
     if not cand_file.is_file():
         raise PipelineError(f"{work}: candidates.json not written yet")
     req = json.loads(req_file.read_text(encoding="utf-8"))

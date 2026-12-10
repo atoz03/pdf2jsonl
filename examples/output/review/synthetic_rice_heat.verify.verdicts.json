@@ -4,7 +4,7 @@
     "model": "example-verifier",
     "notes": "Hand-written verdicts that stand in for a second model (not the extractor)."
   },
-  "input_sha256": "f7062917efc076b20ba73351212bdebd3390691e50312aa4be295a39ce1f7292",
+  "input_sha256": "88c828b6aa1e2578b5af41d7a791a58bea85860f1952486f42f728a4e494b13d",
   "verdicts": [
     {
       "task_id": "vt_63ab23dbeb28f8ffc351",

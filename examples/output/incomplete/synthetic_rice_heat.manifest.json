@@ -62,7 +62,7 @@
     "candidates_sha256": "30a91ba9c0105ba68e0b3e4fc71e6c54f35d41d1e950860975e60f8630a4723f"
   },
   "pipeline": {
-    "name": "pdf2jsonl",
+    "name": "breedtrace",
     "version": "0.6.0",
     "contract_tooling": "1.1.0"
   },
@@ -90,7 +90,7 @@
   "outputs": {
     "records": {
       "file": "synthetic_rice_heat.jsonl",
-      "sha256": "bed7c20050b2874d7771dcbaf0414897efdfc4aa5db87c56caee34249d0c788f"
+      "sha256": "794b764d69f0020a3575fa9bf1c82bda97c637d64ee5f107409e72edd98719e5"
     },
     "errors": {
       "file": "synthetic_rice_heat.errors.jsonl",

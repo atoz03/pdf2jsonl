@@ -32,7 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-for p in (ROOT, ROOT / "src", ROOT / "skills/pdf2jsonl/scripts"):
+for p in (ROOT, ROOT / "src", ROOT / "skills/breedtrace/scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
@@ -189,11 +189,11 @@ def derived_data(contract: dict, records: list[dict]) -> dict:
 
 
 def demo_data(out_dir: Path) -> dict:
-    """The example run of pdf2jsonl: parsed pages, candidates, records, rejections, report, brief, and the views
+    """The example run of BreedTrace: parsed pages, candidates, records, rejections, report, brief, and the views
     `bdc derive` built from its records (also written to out_dir/derived/ as downloads)."""
-    from pdf2jsonl_skill.brief import render_brief
-    from pdf2jsonl_skill.pdf_parse import parse_document
-    from pdf2jsonl_skill.pipeline import resolve_contract
+    from breedtrace_skill.brief import render_brief
+    from breedtrace_skill.pdf_parse import parse_document
+    from breedtrace_skill.pipeline import resolve_contract
 
     out = EX / "output"
     manifest = load_json(out / f"{PAPER}.manifest.json")
@@ -277,12 +277,12 @@ def importers(contract: dict) -> list[dict]:
 
 
 def gallery() -> list[dict]:
-    """One valid record per record kind and way in: curated examples, pdf2jsonl output and each importer."""
+    """One valid record per record kind and way in: curated examples, BreedTrace output and each importer."""
     items = []
     for p in sorted((EX / "records").glob("*.jsonl")):
         items.append({"source": "curated", "file": p.relative_to(ROOT).as_posix(), "record": jsonl(p)[0]})
     seen = set()
-    sources = [("pdf2jsonl", EX / "output" / f"{PAPER}.jsonl")]
+    sources = [("breedtrace", EX / "output" / f"{PAPER}.jsonl")]
     sources += [(spec["command"], EX / f"{spec['example']}.migrated.jsonl") for spec in IMPORTERS]
     for label, p in sources:
         for r in jsonl(p):

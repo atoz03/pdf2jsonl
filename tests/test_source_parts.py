@@ -11,9 +11,9 @@ from breeding_contract.derive import derive_file
 from breeding_contract.ids import build_locator, build_span, normalize_text
 from breeding_contract.runtime_schemas import runtime_errors
 from breeding_contract.util import sha256_file
-from pdf2jsonl_skill.completeness import cited_items, source_completeness, unavailable_items, unavailable_reason
-from pdf2jsonl_skill.pdf_parse import parse_document, split_supplement_spec
-from pdf2jsonl_skill.pipeline import PipelineError, RunOptions, finalize, prepare, run
+from breedtrace_skill.completeness import cited_items, source_completeness, unavailable_items, unavailable_reason
+from breedtrace_skill.pdf_parse import parse_document, split_supplement_spec
+from breedtrace_skill.pipeline import PipelineError, RunOptions, finalize, prepare, run
 
 from conftest import (EXAMPLE_CANDIDATES, EXAMPLE_PDF, HEAT_CANDIDATES, HEAT_PDF, HEAT_SUPPLEMENT, read_jsonl,
                       records_by_ref, run_skill)

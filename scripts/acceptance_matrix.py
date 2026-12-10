@@ -13,7 +13,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from pdf2jsonl_skill.pipeline import RunOptions, run
+from breedtrace_skill.pipeline import RunOptions, run
 
 OLD_VERSION = "3.6.0"
 NEW_VERSION = "3.8.0"

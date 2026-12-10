@@ -1,14 +1,14 @@
-"""pdf2jsonl command line.
+"""BreedTrace command line.
 
-    pdf2jsonl paper.pdf --profile pdf_extraction --schema-version latest [--backend agent|candidates|mock|mod:fn]
-    pdf2jsonl prepare  paper.pdf [--work-dir W]      # agent mode, step 1: brief + pages + candidate schema
-    pdf2jsonl finalize W                             # agent mode, step 2: verify, validate, write outputs
-    pdf2jsonl resolve  --schema-version latest --profile pdf_extraction
-    pdf2jsonl brief    --schema-version latest --profile pdf_extraction
-    pdf2jsonl validate out/paper.jsonl [--schema-version X] [--profile P]
-    pdf2jsonl bundle   out/paper.jsonl [-o paper.bundle.json] [--legacy-v1]
+    breedtrace paper.pdf --profile pdf_extraction --schema-version latest [--backend agent|candidates|mock|mod:fn]
+    breedtrace prepare  paper.pdf [--work-dir W]      # agent mode, step 1: brief + pages + candidate schema
+    breedtrace finalize W                             # agent mode, step 2: verify, validate, write outputs
+    breedtrace resolve  --schema-version latest --profile pdf_extraction
+    breedtrace brief    --schema-version latest --profile pdf_extraction
+    breedtrace validate out/paper.jsonl [--schema-version X] [--profile P]
+    breedtrace bundle   out/paper.jsonl [-o paper.bundle.json] [--legacy-v1]
 
-Default backend is ``agent`` (or $PDF2JSONL_BACKEND): the first invocation prepares a work directory for the
+Default backend is ``agent`` (or `BREEDTRACE_BACKEND`): the first invocation prepares a work directory for the
 agent and exits with status 3; after the agent has written ``candidates.json`` the same command finalizes.
 """
 from __future__ import annotations
@@ -86,7 +86,8 @@ def _summary(result, fail_on_reject: bool) -> int:
 
 
 def cmd_run(a) -> int:
-    backend = a.backend or ("candidates" if a.candidates else os.environ.get("PDF2JSONL_BACKEND", "agent"))
+    default_backend = os.environ.get("BREEDTRACE_BACKEND", os.environ.get("PDF2JSONL_BACKEND", "agent"))
+    backend = a.backend or ("candidates" if a.candidates else default_backend)
     if backend == "agent":
         work = a.work_dir or default_work_dir(a.input, _opts(a))
         req, cand = work / "request.json", work / "candidates.json"
@@ -111,7 +112,7 @@ def _agent_instructions(work: Path) -> None:
     print(f"prepared  {work}")
     print(f"  1. read  {work / 'brief.md'} and {work / 'pages.txt'}")
     print(f"  2. write {work / 'candidates.json'} (schema: {work / 'candidate.schema.json'})")
-    print(f"  3. run   the same command again, or: pdf2jsonl finalize {work}")
+    print(f"  3. run   the same command again, or: breedtrace finalize {work}")
 
 
 def cmd_prepare(a) -> int:
@@ -186,8 +187,8 @@ def cmd_bundle(a) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="pdf2jsonl", description="PDF -> atomic JSONL under a versioned data contract")
-    ap.add_argument("--version", action="version", version=f"pdf2jsonl {PIPELINE_VERSION}")
+    ap = argparse.ArgumentParser(prog="breedtrace", description="PDF -> atomic JSONL under a versioned data contract")
+    ap.add_argument("--version", action="version", version=f"BreedTrace {PIPELINE_VERSION}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("run", help="extract (default subcommand)")
@@ -245,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return a.fn(a)
     except PipelineError as e:
-        print(f"pdf2jsonl: error: {e}", file=sys.stderr)
+        print(f"breedtrace: error: {e}", file=sys.stderr)
         return 1
 
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://breeding-contract.local/schemas/runtime/validation_report.schema.json",
-  "title": "pdf2jsonl validation report (<stem>.validation.json)",
+  "title": "BreedTrace validation report (<stem>.validation.json)",
   "type": "object",
   "required": [
     "report_format",

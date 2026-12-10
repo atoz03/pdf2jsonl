@@ -20,9 +20,9 @@ KIT = ROOT / "site/kit"
 PAGES = ROOT / "site/pages"
 
 # Set before first paint: the stored or system theme, and the stored language.
-BOOT = ("(function(){var d=document.documentElement;try{var t=localStorage.getItem('pdf2jsonl.theme');"
+BOOT = ("(function(){var d=document.documentElement;try{var t=localStorage.getItem('breedtrace.theme')||localStorage.getItem('pdf2jsonl.theme');"
         "if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
-        "d.dataset.theme=t;d.lang=localStorage.getItem('pdf2jsonl.lang')==='en'?'en':'zh-CN'}"
+        "d.dataset.theme=t;d.lang=(localStorage.getItem('breedtrace.lang')||localStorage.getItem('pdf2jsonl.lang'))==='en'?'en':'zh-CN'}"
         "catch(e){d.dataset.theme='light'}})();")
 ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#0f2a24"/>'
         '<path d="M12.5 30.5c3.4-6.6 5.6-13.4 6.6-22.5" stroke="#8fd0aa" stroke-width="1.8" fill="none" stroke-linecap="round"/>'

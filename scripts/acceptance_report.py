@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "skills/pdf2jsonl/scripts"))
+sys.path.insert(0, str(ROOT / "skills/breedtrace/scripts"))
 
 from acceptance_matrix import (NEW_VERSION, OLD_VERSION, build_matrix, criteria, matrix_rows,  # noqa: E402
                                review_queue)
@@ -31,7 +31,7 @@ def fmt_codes(codes: dict) -> str:
 
 
 def build(root: Path) -> tuple[str, list[dict]]:
-    with tempfile.TemporaryDirectory(prefix="p2j_acceptance_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="breedtrace_acceptance_") as tmp:
         cells = build_matrix(root, Path(tmp))
         rows = matrix_rows(cells)
         verdicts = criteria(cells)
@@ -67,7 +67,7 @@ def build(root: Path) -> tuple[str, list[dict]]:
         add(f"| {r['paper']} | {r['version']} | {r['input']} | {r['candidates']} | {r['records']} | "
             f"{r['rejected']} | {r['pending']} | {r['informational']} | {fmt_codes(r['families'])} |")
     add("")
-    add("数据来源：每格一次 `run()`，与 `pdf2jsonl` 命令行同一管线；`待审` 是 `pending_review` 记录数，"
+    add("数据来源：每格一次 `run()`，与 `breedtrace` 命令行同一管线；`待审` 是 `pending_review` 记录数，"
         "`非阻断提示` 是 `counts.warnings.informational`。")
     add("")
     add("## 三、验收项")
@@ -107,7 +107,7 @@ def build(root: Path) -> tuple[str, list[dict]]:
     add("")
     add("## 六、方法与限制")
     add("")
-    add("- 矩阵与 CLI 走同一条管线（`pdf2jsonl_skill.pipeline.run`），每格独立运行、独立输出目录；"
+    add("- 矩阵与 CLI 走同一条管线（`breedtrace_skill.pipeline.run`），每格独立运行、独立输出目录；"
         "`tests/test_acceptance.py` 复用同一矩阵，所以报告与 CI 不会各说各话。")
     add("- 夹具是仓库内的合成短文（`tests/fixtures/acceptance/`），不是试点语料；它们的作用是让五个重点案例"
         "各自可断言。真实六篇论文的对照数字见 `dashboard.html`，两者互补而非替代。")

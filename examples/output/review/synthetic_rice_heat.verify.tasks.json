@@ -2,7 +2,7 @@
   "verify_format": 1,
   "input": {
     "file": "synthetic_rice_heat.jsonl",
-    "sha256": "f7062917efc076b20ba73351212bdebd3390691e50312aa4be295a39ce1f7292"
+    "sha256": "88c828b6aa1e2578b5af41d7a791a58bea85860f1952486f42f728a4e494b13d"
   },
   "contract": {
     "schema_name": "breeding-literature-record",

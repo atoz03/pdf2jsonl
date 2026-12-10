@@ -14,8 +14,8 @@ import pytest
 from breeding_contract import resolve_schema
 from breeding_contract.api import load_profile
 from breeding_contract.util import del_path, get_path, set_path
-from pdf2jsonl_skill.fill_rules import REGISTRY
-from pdf2jsonl_skill.pipeline import RunOptions, run
+from breedtrace_skill.fill_rules import REGISTRY
+from breedtrace_skill.pipeline import RunOptions, run
 
 from conftest import EXAMPLE_CANDIDATES, EXAMPLE_PDF, read_jsonl
 

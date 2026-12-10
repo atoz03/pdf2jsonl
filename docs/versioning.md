@@ -58,7 +58,7 @@ edit sources ─► bump VERSION ─► CHANGELOG "## [X.Y.Z] - YYYY-MM-DD" ─�
 | `3.1.0` or `v3.1.0` | that release; unknown or withdrawn versions are errors (no fallback) |
 | `dev` | the working tree, compiled on the fly: the release itself if the tree equals the release of VERSION, otherwise `VERSION-dev.<digest8>` with status `unreleased` |
 
-The pdf2jsonl Skill refuses unreleased contracts unless `--allow-unreleased` is given. It also refuses contract
+The BreedTrace Skill refuses unreleased contracts unless `--allow-unreleased` is given. It also refuses contract
 majors it does not support (`SUPPORTED_MAJORS`), and profiles that name fill rules it does not implement. In
 agent mode, `prepare` pins the resolved version in `request.json`, and `finalize` refuses a different version.
 

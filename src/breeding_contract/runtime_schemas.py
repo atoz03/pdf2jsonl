@@ -1,4 +1,4 @@
-"""JSON Schemas for pdf2jsonl / bdc runtime outputs (schemas/runtime/*.schema.json).
+"""JSON Schemas for BreedTrace / bdc runtime outputs (schemas/runtime/*.schema.json).
 
 Records themselves are validated by the release record schema; these schemas cover the envelopes around them:
 manifest, validation report, error records, document_bundle view, migration report and verification report.

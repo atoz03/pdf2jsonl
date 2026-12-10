@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-for path in (ROOT / "src", ROOT / "skills/pdf2jsonl/scripts", ROOT):
+for path in (ROOT / "src", ROOT / "skills/breedtrace/scripts", ROOT):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
@@ -228,8 +228,8 @@ DEMO_REPLICATION_CANDIDATES["document"].update({
 
 def _run(args: list[str]) -> None:
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8",
-           "PYTHONPATH": os.pathsep.join([str(ROOT / "src"), str(ROOT / "skills/pdf2jsonl/scripts")])}
-    result = subprocess.run([sys.executable, "-m", "pdf2jsonl_skill.cli", *args],
+           "PYTHONPATH": os.pathsep.join([str(ROOT / "src"), str(ROOT / "skills/breedtrace/scripts")])}
+    result = subprocess.run([sys.executable, "-m", "breedtrace_skill.cli", *args],
                             cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if result.returncode != 0:
         raise SystemExit(f"command failed ({result.returncode}): {' '.join(args)}\n{result.stdout}\n{result.stderr}")

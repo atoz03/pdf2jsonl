@@ -1,6 +1,8 @@
-# 🌾 pdf2jsonl
+# 🌾 BreedTrace
 
 [简体中文](README.md) | **English**
+
+Formerly `pdf2jsonl`. Use the `breedtrace` command and `skills/breedtrace` after upgrading. The installed command also has a compatibility alias under its old name.
 
 ![Cartoon rice plants, a sprouting PDF and a JSONL card: breeding papers become traceable data](docs/assets/readme-hero.en.svg)
 
@@ -43,7 +45,7 @@ latest release and the checked-in examples, and deployed from `main`.
 | [Papers](https://atoz03.github.io/pdf2jsonl/papers.html) | Paper dashboard: the PDF, the records of each run, their evidence on the page, verification, review issues, downloads |
 | [Importers](https://atoz03.github.io/pdf2jsonl/importers.html) | The legacy, omics and merged importers: mapping coverage, example runs, issue registers |
 | [Fields](https://atoz03.github.io/pdf2jsonl/fields.html) | All **439 fields**: meaning, type, JSON example, key role, functions, multi-select tags, origin |
-| [Contract](https://atoz03.github.io/pdf2jsonl/contract.html) | Record kinds, profiles, vocabularies, rules, the ambiguity register and the release history; records from every source (curated, pdf2jsonl, the three importers) side by side |
+| [Contract](https://atoz03.github.io/pdf2jsonl/contract.html) | Record kinds, profiles, vocabularies, rules, the ambiguity register and the release history; records from every source (curated, BreedTrace, the three importers) side by side |
 
 Preview locally with `make site` and open `_site/index.html`. `make dashboard` writes the **simplified research
 view**: per-paper by default, showing only that paper's phenotype–gene–population relations, its complete
@@ -85,7 +87,7 @@ SHA256 are in `examples/rbl1/README.md`.
 ## 🧭 Extract once, consume many times
 
 ```
-paper (PDF) ── pdf2jsonl ───┐                            ┌─► statements · triples · graph   (knowledge graph)
+paper (PDF) ── BreedTrace ───┐                            ┌─► statements · triples · graph   (knowledge graph)
 (main text + supplements)   ├─► records (JSONL, hooks) ──┼─► research workflow (question → hypothesis → step → result)
 existing data ─ bdc migrate ┘        bdc derive          ├─► corpus with entity offsets
                                                          ├─► cloze QA seeds
@@ -131,7 +133,7 @@ languages and downloads the SVG. Run `make diagram` to regenerate both README im
 | `mappings/` | Leaf-by-leaf mappings from existing data formats to the contract, with issue registers; used by `bdc migrate` |
 | `sources/` | Immutable original inputs (see `sources/SOURCES.md`) |
 | `src/breeding_contract/` | Contract tooling: compile, release, resolve, validate, import, bundle, derive, audit, verify (`bdc` CLI) |
-| `skills/pdf2jsonl/` | The Skill: `SKILL.md`, extraction brief template, runtime (`scripts/pdf2jsonl`) |
+| `skills/breedtrace/` | The Skill: `SKILL.md`, extraction brief template, runtime (`scripts/breedtrace`) |
 | `docs/` | Architecture, versioning, source analysis, importers, downstream outputs, key roles and functions; `docs/generated/` is built from the catalog (including the [field reference](docs/generated/field_definitions.md)) |
 | `docs/field_examples.yaml` | Curated illustrative values used to generate and validate the field reference |
 | `docs/field_classification.yaml` | Per-field multi-select tags: Research Content 1, Research Content 2, future iteration, and general-purpose fields |
@@ -184,7 +186,7 @@ From the repository root, install the PDF dependency and start the local search 
 
 ```bash
 python -m pip install -e '.[pdf]'
-pdf2jsonl papers serve --library-dir "/path/to/local/papers"
+breedtrace papers serve --library-dir "/path/to/local/papers"
 ```
 
 Use `--library-dir` for an existing PDF collection. Repeat it to scan multiple folders. Open the [local paper search page](http://127.0.0.1:8765/) and search by keyword, title, or DOI. Filter by year, use Previous and Next to browse pages, and select PDFs to download. Keep the terminal running while you use the page.
@@ -197,11 +199,11 @@ PDFs go to `out/papers/` by default. Change the destination with `--out-dir`. Th
 The CLI can also search OpenAlex and download by result number.
 
 ```bash
-pdf2jsonl papers search "soybean seed protein QTL" --from-year 2018 --to-year 2024 --page 1 --limit 25 --library-dir "/path/to/local/papers" --out out/papers/search.json
-pdf2jsonl papers download --from out/papers/search.json --select 1,3 --library-dir "/path/to/local/papers"
+breedtrace papers search "soybean seed protein QTL" --from-year 2018 --to-year 2024 --page 1 --limit 25 --library-dir "/path/to/local/papers" --out out/papers/search.json
+breedtrace papers download --from out/papers/search.json --select 1,3 --library-dir "/path/to/local/papers"
 ```
 
-Pass a downloaded PDF directly to `pdf2jsonl prepare`.
+Pass a downloaded PDF directly to `breedtrace prepare`.
 
 For an agent, specify the keywords, inclusive date range, maximum number of downloads, and existing library directories. To extract records and generate the full paper dashboard, pin `--schema-version 4.0.1` and `--profile pdf_extraction`. Keep the PDFs and extraction output in the repository directory being scanned, then run `python scripts/make_dashboard.py --scan out/papers --out out/paper-dashboard.html`.
 
@@ -227,18 +229,18 @@ python -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -e '.[dev]'                # includes pypdf / openpyxl
 
-# The commands below use the installed pdf2jsonl console script. If it is not on PATH, run from the repo root:
-# PYTHONPATH=src:skills/pdf2jsonl/scripts python -m pdf2jsonl_skill.cli prepare ...
+# The commands below use the installed breedtrace console script. If it is not on PATH, run from the repo root:
+# PYTHONPATH=src:skills/breedtrace/scripts python -m breedtrace_skill.cli prepare ...
 # On Windows the PYTHONPATH separator is ;
 
-pdf2jsonl prepare "papers/my-paper.pdf" \
+breedtrace prepare "papers/my-paper.pdf" \
   --profile association_extraction \
   --schema-version 4.0.1 \
   --out-dir out/my-paper \
   --work-dir out/my-paper/work
 
 # one or more supplementary files:
-pdf2jsonl prepare "papers/my-paper.pdf" \
+breedtrace prepare "papers/my-paper.pdf" \
   --supplement "papers/my-paper-supplement.pdf" \
   --profile association_extraction --schema-version 4.0.1 \
   --out-dir out/my-paper --work-dir out/my-paper/work
@@ -282,7 +284,7 @@ Write <work>/candidates.json strictly against the schema:
 ### 4. Finalize, validate, inspect
 
 ```bash
-pdf2jsonl finalize out/my-paper/work --out-dir out/my-paper
+breedtrace finalize out/my-paper/work --out-dir out/my-paper
 
 # output: my-paper.jsonl, my-paper.validation.json,
 #         my-paper.errors.jsonl, my-paper.manifest.json
@@ -293,7 +295,7 @@ Add `--bundle` for the document bundle; add `--fail-on-reject` in CI to exit 2 w
 If another tool already produced candidates:
 
 ```bash
-pdf2jsonl run "papers/my-paper.pdf" \
+breedtrace run "papers/my-paper.pdf" \
   --backend candidates --candidates out/my-paper/work/candidates.json \
   --profile association_extraction --schema-version 4.0.1 \
   --out-dir out/my-paper
@@ -309,11 +311,11 @@ One `work/` directory per paper; never mix candidates from different papers:
 ```bash
 for pdf in papers/*.pdf; do
   stem=$(basename "$pdf" .pdf)
-  pdf2jsonl prepare "$pdf" \
+  breedtrace prepare "$pdf" \
     --profile pdf_extraction --schema-version 4.0.1 \
     --out-dir "out/$stem" --work-dir "out/$stem/work"
   # give each out/$stem/work to the agent, then:
-  pdf2jsonl finalize "out/$stem/work" --out-dir "out/$stem"
+  breedtrace finalize "out/$stem/work" --out-dir "out/$stem"
 done
 
 bdc validate out/*/*.jsonl
@@ -326,12 +328,12 @@ page for arbitrary papers.
 
 ### 6. Can a conversation trigger this?
 
-Only when the agent can read the repository and PDFs, run `pdf2jsonl prepare`/`finalize`, read `brief.md` and
+Only when the agent can read the repository and PDFs, run `breedtrace prepare`/`finalize`, read `brief.md` and
 write `candidates.json`, and run `bdc validate`. Otherwise use the CLI. A complete copyable reproduction /
 batch prompt is in [REPRODUCE.md](REPRODUCE.md).
 
-For Claude Code and other Skill-aware agents, `.claude/skills/pdf2jsonl` links to `skills/pdf2jsonl`; a
-user-level install can symlink `~/.claude/skills/pdf2jsonl` to the same directory. The Skill still needs file
+For Claude Code and other Skill-aware agents, `.claude/skills/breedtrace` links to `skills/breedtrace`; a
+user-level install can symlink `~/.claude/skills/breedtrace` to the same directory. The Skill still needs file
 and terminal access; it only wraps the same `prepare`/`finalize` flow.
 
 ### Python API

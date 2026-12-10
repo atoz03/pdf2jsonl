@@ -9,7 +9,7 @@ A release is an immutable snapshot of generated, machine-consumed artifacts:
     releases/<version>/profiles/<name>.candidate.schema.json   extraction-backend output format
     releases/<version>/RELEASE.json                      metadata + sha256 of every file above
 
-releases/index.json lists releases and the ``latest`` pointer. Consumers (the pdf2jsonl Skill) load
+releases/index.json lists releases and the ``latest`` pointer. Consumers (the BreedTrace Skill) load
 only from here and verify checksums before use.
 """
 from __future__ import annotations

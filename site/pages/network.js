@@ -18,11 +18,11 @@
 
   // Review decisions stay in this browser until the reviewer exports them; the export is what `bdc review apply`
   // consumes.  localStorage is unavailable in some file:// contexts, hence the in-memory fallback.
-  const REVIEW_KEY = "pdf2jsonl.review-decisions.v1";
-  const REVIEWER_KEY = "pdf2jsonl.reviewer.v1";
+  const REVIEW_KEY = "breedtrace.review-decisions.v1";
+  const REVIEWER_KEY = "breedtrace.reviewer.v1";
   const memoryStore = {};
   const store = {
-    get(key) { try { return localStorage.getItem(key); } catch { return memoryStore[key] || null; } },
+    get(key) { try { return localStorage.getItem(key) ?? localStorage.getItem(key.replace("breedtrace.", "pdf2jsonl.")); } catch { return memoryStore[key] || null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch { memoryStore[key] = value; } },
   };
   function loadDecisions() {

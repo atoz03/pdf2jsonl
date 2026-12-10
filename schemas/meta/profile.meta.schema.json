@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:breeding-data-contract:meta:profile:1",
   "title": "Profile file format (profile_format 1)",
-  "description": "A profile selects fields of the contract for one use case and, for extraction profiles, declares which named fill rule produces each non-extracted field. Rule names must be implemented by every consumer that claims to support the profile (the pdf2jsonl Skill is checked in CI).",
+  "description": "A profile selects fields of the contract for one use case and, for extraction profiles, declares which named fill rule produces each non-extracted field. Rule names must be implemented by every consumer that claims to support the profile (the BreedTrace Skill is checked in CI).",
   "type": "object",
   "required": ["profile_format", "name", "title_zh", "description_zh", "selection"],
   "additionalProperties": false,

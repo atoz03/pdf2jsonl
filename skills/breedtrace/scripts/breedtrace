@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pdf2jsonl launcher: works from the repository or through a symlinked Skill directory.
+# breedtrace launcher: works from the repository or through a symlinked Skill directory.
 # Interpreter: $BDC_PYTHON, else the repository .venv, else python3.
 set -euo pipefail
 here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
@@ -10,4 +10,4 @@ if [[ -z "$py" ]]; then
 fi
 export BREEDING_CONTRACT_HOME="$repo"
 export PYTHONPATH="$here:$repo/src${PYTHONPATH:+:$PYTHONPATH}"
-exec "$py" -m pdf2jsonl_skill.cli "$@"
+exec "$py" -m breedtrace_skill.cli "$@"

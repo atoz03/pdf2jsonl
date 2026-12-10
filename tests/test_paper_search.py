@@ -12,11 +12,11 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from pdf2jsonl_skill.paper_commands import PaperServer
-from pdf2jsonl_skill.papers import (
+from breedtrace_skill.paper_commands import PaperServer
+from breedtrace_skill.papers import (
     OpenAlex, Paper, PaperError, PaperLibrary, PdfSource, SearchPage, normalize_doi, search_library,
 )
-from pdf2jsonl_skill.scholar import GoogleScholar
+from breedtrace_skill.scholar import GoogleScholar
 
 pypdf = pytest.importorskip("pypdf")
 
@@ -198,7 +198,7 @@ def test_truncated_transfer_is_rejected(monkeypatch, tmp_path):
     response = io.BytesIO(b"%PDF-1.7")
     response.headers = {"Content-Length": "100"}
     client = OpenAlex("")
-    monkeypatch.setattr("pdf2jsonl_skill.papers._public_download_url", lambda url: None)
+    monkeypatch.setattr("breedtrace_skill.papers._public_download_url", lambda url: None)
     monkeypatch.setattr(client._content, "open", lambda request, timeout: response)
     with pytest.raises(PaperError, match="传输中断"):
         client.fetch_pdf(PdfSource("https://example.org/paper.pdf", "open_access_location"), tmp_path / "test.part")

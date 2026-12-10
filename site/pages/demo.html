@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>抽取演示 · pdf2jsonl</title>
-<meta name="description" content="A run of the pdf2jsonl pipeline on a synthetic three-page breeding paper: every candidate followed through repair, evidence check, assembly, linking and validation.">
+<title>抽取演示 · BreedTrace</title>
+<meta name="description" content="A run of the BreedTrace pipeline on a synthetic three-page breeding paper: every candidate followed through repair, evidence check, assembly, linking and validation.">
 <!--__HEAD__-->
 <style>
 /* ---------------------------------------------------------------- hero: the files of the run */
@@ -708,7 +708,7 @@ function render() {
       return `<a class="file" href="${esc(f.path)}"><span class="ic ${ext[1]}">${ext[0]}</span><span><b>${esc(name)}</b><span>${esc(f.path.split("/").slice(0, -1).join("/"))}/ · ${fmt(f.bytes)} B</span></span></a>`; }).join("")}</div>
     <h3 class="sub">${icon("play")} ${T("在本地重跑", "Run it yourself")}</h3>
     ${K.term([T("# 用仓库里的候选文件重跑这次运行（不调用模型）", "# re-run this example from its checked-in candidates (no model involved)"),
-      `skills/pdf2jsonl/scripts/pdf2jsonl run examples/papers/${D.file_name} --candidates examples/papers/${STEM}.candidates.json --out-dir out/ --schema-version ${m.contract.schema_version}`,
+      `skills/breedtrace/scripts/breedtrace run examples/papers/${D.file_name} --candidates examples/papers/${STEM}.candidates.json --out-dir out/ --schema-version ${m.contract.schema_version}`,
       T("# 校验输出，再派生下游视图", "# validate the output, then derive the downstream views"),
       `bdc validate out/${STEM}.jsonl`, `bdc derive out/${STEM}.jsonl --out out/derived`])}
   </section>`;
@@ -754,7 +754,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { stop(); go(Math.min(J.steps.length - 1, J.i + 1)); }
   if (e.key === "ArrowLeft") { stop(); go(Math.max(0, J.i - 1)); }
 });
-K.mount({ title: () => T("抽取演示 · pdf2jsonl", "Walk-through · pdf2jsonl"), render });
+K.mount({ title: () => T("抽取演示 · BreedTrace", "Walk-through · BreedTrace"), render });
 </script>
 </body>
 </html>

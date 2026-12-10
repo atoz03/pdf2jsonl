@@ -1,4 +1,4 @@
-"""Stable programmatic interface used by the pdf2jsonl Skill and any other consumer.
+"""Stable programmatic interface used by the BreedTrace Skill and any other consumer.
 
     resolve_schema(version)                -> ResolvedContract
     load_profile(profile_name, version)    -> resolved profile dict

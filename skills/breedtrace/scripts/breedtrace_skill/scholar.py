@@ -80,7 +80,7 @@ class GoogleScholar:
 
     def _json(self, params: dict) -> dict:
         request = Request(SERPAPI_SEARCH + "?" + urlencode({**params, "api_key": self.api_key}),
-                          headers={"Accept": "application/json", "User-Agent": "pdf2jsonl/4"})
+                          headers={"Accept": "application/json", "User-Agent": "BreedTrace/4"})
         try:
             with urlopen(request, timeout=25) as response:
                 data = json.load(response)

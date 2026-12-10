@@ -10,7 +10,7 @@ from breeding_contract import resolve_schema
 from breeding_contract.derive import Deriver, counts, derive_file
 from breeding_contract.util import get_path, set_path
 from breeding_contract.workflow import FLAG_HELP, workflow_audit, workflow_view
-from pdf2jsonl_skill.pipeline import RunOptions, run
+from breedtrace_skill.pipeline import RunOptions, run
 
 from conftest import (EXAMPLE_CANDIDATES, EXAMPLE_PDF, HEAT_CANDIDATES, HEAT_PDF, HEAT_SUPPLEMENT, read_jsonl,
                       records_by_ref, run_bdc)

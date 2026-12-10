@@ -145,7 +145,7 @@ def _extraction_method(ctx: RecordContext, params: dict):
 
 @rule("qc_rule_set_version")
 def _qc_version(ctx: RecordContext, params: dict):
-    return f"{ctx.run.rc.name}@{ctx.run.rc.version}+pdf2jsonl@{PIPELINE_VERSION}"
+    return f"{ctx.run.rc.name}@{ctx.run.rc.version}+breedtrace@{PIPELINE_VERSION}"
 
 
 # ------------------------------------------------------------------ source identity

@@ -169,7 +169,7 @@ class OpenAlex:
         self._content = build_opener(_PublicRedirects())
 
     def _json(self, url: str) -> dict:
-        request = Request(url, headers={"Accept": "application/json", "User-Agent": "pdf2jsonl/4"})
+        request = Request(url, headers={"Accept": "application/json", "User-Agent": "BreedTrace/4"})
         if self.api_key:
             request.add_unredirected_header("Authorization", "Bearer " + self.api_key)
         for attempt in range(2):
@@ -246,7 +246,7 @@ class OpenAlex:
         if source.provider == "openalex":
             url += "?" + urlencode({"api_key": self.api_key})
         request = Request(url, headers={"Accept": "application/pdf, application/octet-stream",
-                                        "User-Agent": "pdf2jsonl/4"})
+                                        "User-Agent": "BreedTrace/4"})
         digest = hashlib.sha256()
         size = 0
         try:

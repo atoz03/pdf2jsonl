@@ -77,7 +77,7 @@
     ]
   },
   "pipeline": {
-    "name": "pdf2jsonl",
+    "name": "breedtrace",
     "version": "0.6.0",
     "contract_tooling": "1.1.0"
   },
@@ -105,7 +105,7 @@
   "outputs": {
     "records": {
       "file": "synthetic_rice_heat.jsonl",
-      "sha256": "f7062917efc076b20ba73351212bdebd3390691e50312aa4be295a39ce1f7292"
+      "sha256": "88c828b6aa1e2578b5af41d7a791a58bea85860f1952486f42f728a4e494b13d"
     },
     "errors": {
       "file": "synthetic_rice_heat.errors.jsonl",

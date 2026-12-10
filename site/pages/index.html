@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pdf2jsonl · 育种论文，长成可追溯的数据</title>
-<meta name="description" content="pdf2jsonl turns breeding papers into atomic, evidence-anchored JSONL records under a versioned data contract, and derives a knowledge graph, a research workflow, a corpus, QA seeds and tables from the same records.">
+<title>BreedTrace · 育种论文，长成可追溯的数据</title>
+<meta name="description" content="BreedTrace turns breeding papers into atomic, evidence-anchored JSONL records under a versioned data contract, and derives a knowledge graph, a research workflow, a corpus, QA seeds and tables from the same records.">
 <!--__HEAD__-->
 <style>
 /* ---------------------------------------------------------------- hero */
@@ -287,8 +287,8 @@ function render() {
     <div class="hero-copy">
       <span class="eyebrow">${T("育种文献 · 数据契约 · 证据优先", "Breeding literature · data contract · evidence first")}</span>
       <h1>${T(`育种论文，<br><span class="grad">长成可追溯的数据</span>`, `Breeding papers,<br><span class="grad">grown into traceable data</span>`)}</h1>
-      <p class="lead">${T(`pdf2jsonl 把一篇论文抽取成<b>原子化的 JSONL 记录</b>：一条事实一行，带着页码和逐字引文，按版本化的数据契约校验。同一批记录直接派生知识图谱、研究流程、语料、问答种子与关系表，下游不必再读一遍原文。`,
-        `pdf2jsonl extracts a paper into <b>atomic JSONL records</b>: one fact per line, each with its page and verbatim quote, validated against a versioned data contract. The same records become a knowledge graph, a research workflow, a corpus, QA seeds and tables, without reading the paper again.`)}</p>
+      <p class="lead">${T(`BreedTrace 把一篇论文抽取成<b>原子化的 JSONL 记录</b>：一条事实一行，带着页码和逐字引文，按版本化的数据契约校验。同一批记录直接派生知识图谱、研究流程、语料、问答种子与关系表，下游不必再读一遍原文。`,
+        `BreedTrace extracts a paper into <b>atomic JSONL records</b>: one fact per line, each with its page and verbatim quote, validated against a versioned data contract. The same records become a knowledge graph, a research workflow, a corpus, QA seeds and tables, without reading the paper again.`)}</p>
       <div class="hero-actions">
         <a class="btn primary" href="demo.html">${icon("play")}${T("看一篇论文如何变成数据", "See a paper become data")}</a>
         <a class="btn" href="pipeline.html">${icon("flow")}${T("管线全景", "The pipeline")}</a>
@@ -375,7 +375,7 @@ function render() {
       </ul></div>
     <div class="reveal">${K.term(["# " + T("安装并检查契约", "install and check the contract"), "pip install -e '.[dev]' && make check",
       "# " + T("抽取：准备 → 智能体写候选 → 完成", "extract: prepare → agent writes candidates → finalize"),
-      "skills/pdf2jsonl/scripts/pdf2jsonl paper.pdf --profile pdf_extraction --out-dir out/",
+      "skills/breedtrace/scripts/breedtrace paper.pdf --profile pdf_extraction --out-dir out/",
       "# " + T("派生下游视图", "derive the downstream views"), "bdc derive out/paper.jsonl --out out/derived"])}</div>
   </div></section>`;
   setPlaying(playing);
@@ -392,7 +392,7 @@ function render() {
   }
 }
 
-K.mount({ title: () => T("pdf2jsonl · 育种论文，长成可追溯的数据", "pdf2jsonl · breeding papers, grown into traceable data"), render });
+K.mount({ title: () => T("BreedTrace · 育种论文，长成可追溯的数据", "BreedTrace · breeding papers, grown into traceable data"), render });
 addEventListener("resize", () => requestAnimationFrame(drawBeams));
 document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible && playing) play(); else timers.forEach(clearTimeout); });
 </script>

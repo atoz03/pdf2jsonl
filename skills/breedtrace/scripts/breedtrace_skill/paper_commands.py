@@ -229,7 +229,7 @@ def run_papers(args) -> int:
         _print_or_save(results)
         return int(any(item["status"] in ("failed", "unavailable") for item in results))
     except (ValueError, OSError, PaperError) as exc:
-        print(f"pdf2jsonl papers: {exc}", file=sys.stderr)
+        print(f"breedtrace papers: {exc}", file=sys.stderr)
         return 1
 
 

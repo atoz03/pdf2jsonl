@@ -29,20 +29,20 @@
   "lineage": {
     "derived_from": {
       "file": "synthetic_rice_heat.verified.jsonl",
-      "sha256": "5f84225735ab25614dddce134c02191262901be0811d98bbc2410326c37f2e8e",
+      "sha256": "5d55f9a2d1223187f8aefb812284c0ed25e9b8daec78fa3c2117194360d2d7d4",
       "records": 21,
       "source_ids": [
         "doi:10.0000/synthetic.2026.002"
       ]
     },
     "outputs": {
-      "synthetic_rice_heat.verified.tables/records.csv": "2bda2126fd2349178e362bcfbf87eb2234505ebf8efb3195b481b1b76544bdae",
+      "synthetic_rice_heat.verified.tables/records.csv": "839b6f72afaf662a9b0a7b2f31d009de64989a8ea6c6b6caaf042c68bdb428dd",
       "synthetic_rice_heat.verified.tables/sources.csv": "bbe1abff25218c7ac9d6b2540aabb91ac8bf12ac9557e220ab2ea365b213e54e",
       "synthetic_rice_heat.verified.tables/record_entities.csv": "b8f8ff0b12b1620f3b2bbb185a195ae2d06c65356f867a6641920c562befb17d",
       "synthetic_rice_heat.verified.tables/record_links.csv": "4bf5636b80951d19db7a19a0275811d3c8c44051f3ea4701f206ca4c3aa3425c",
       "synthetic_rice_heat.verified.tables/record_values.csv": "f7fafe8719602c9d6ee2c65e81f38f538641af3957aac7e7278673a449421efb",
       "synthetic_rice_heat.verified.tables/statements.csv": "0df8076f70b658777263fc4d6975110b3ac0dfe91b978ee0092da099e2821e32",
-      "synthetic_rice_heat.verified.triples.jsonl": "0d2c12472baa3ccd60bc51d5c58a77245e8bc9b4ae342b4180917637a9dd0cec",
+      "synthetic_rice_heat.verified.triples.jsonl": "dc133d129b6761463284fceb63fd671bb477a0e3b8689ef1977bbb95d9356b05",
       "synthetic_rice_heat.verified.graph.json": "79344d7cbe135065467595383f993a2823454695708cb50bcdc4872bc19f0ee8",
       "synthetic_rice_heat.verified.corpus.jsonl": "9f87c296346fbf5ec5f4d21c1a085cf972d0085790b017d60afec90751af9d6e",
       "synthetic_rice_heat.verified.qa.jsonl": "464a34fa78620f4b9d3c22833901ca69930fdc2f505ab2e66b63e9f63989541a",

@@ -48,7 +48,7 @@ def test_catalog_change_reaches_the_skill(repo_copy, tmp_path):
 def test_skill_refuses_an_unsupported_major(monkeypatch, root):
     import pytest
 
-    from pdf2jsonl_skill import pipeline
+    from breedtrace_skill import pipeline
     monkeypatch.setattr(pipeline, "SUPPORTED_MAJORS", (5,))
     with pytest.raises(pipeline.PipelineError, match="major"):
         pipeline.resolve_contract("latest", "pdf_extraction", False)

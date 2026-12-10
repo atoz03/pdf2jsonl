@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>管线 · pdf2jsonl</title>
-<meta name="description" content="The pdf2jsonl pipeline stage by stage: who does each step (people, a model, deterministic code), what it checks, the files it writes, and what each gate caught in the example run.">
+<title>管线 · BreedTrace</title>
+<meta name="description" content="The BreedTrace pipeline stage by stage: who does each step (people, a model, deterministic code), what it checks, the files it writes, and what each gate caught in the example run.">
 <!--__HEAD__-->
 <style>
 /* ---------------------------------------------------------------- hero: the example run as a ribbon of numbers */
@@ -208,7 +208,7 @@ const { T, esc, icon, fmt, DATA, $, $$, term, kindLabel } = K;
 const R = DATA.run, X = DATA.derived, P = DATA.papers, S = DATA.stats, G = DATA.gates, V = G.verification, IMPS = DATA.importers;
 const VER = (DATA.site || {}).version || "";
 const LEAVES = IMPS.reduce((n, m) => n + m.leaves, 0), IMP_RECS = IMPS.reduce((n, m) => n + m.records, 0);
-const SCRIPT = "skills/pdf2jsonl/scripts/pdf2jsonl";
+const SCRIPT = "skills/breedtrace/scripts/breedtrace";
 
 // ---------------------------------------------------------------- who does what: one lane each
 const LANES = {
@@ -654,7 +654,7 @@ function render() {
     <div class="section-head"><span class="no">03</span><h2>${T("一页总览图", "The one-page diagram")}</h2>
       <p>${T("同一条管线的静态总览，放进幻灯片和文档都合适。", "The same pipeline as a static overview, ready for slides and documents.")}</p></div>
     <div class="card poster reveal">
-      <a class="shot" href="${svgFile}" target="_blank" rel="noopener" aria-label="${T("打开总览图", "Open the diagram")}"><img src="${svgFile}" alt="${T("pdf2jsonl 数据管线总览图", "Overview diagram of the pdf2jsonl data pipeline")}"></a>
+      <a class="shot" href="${svgFile}" target="_blank" rel="noopener" aria-label="${T("打开总览图", "Open the diagram")}"><img src="${svgFile}" alt="${T("BreedTrace 数据管线总览图", "Overview diagram of the BreedTrace data pipeline")}"></a>
       <div class="txt"><h3>${T("从论文到可追溯的原子数据", "From papers to traceable atomic data")}</h3>
         <p>${T("共享的规范与版本、PDF 抽取的九个步骤、存量数据导入、拒绝与复核的反馈回路，以及四类下游产物，都在一张 SVG 里。", "The shared contract and its releases, the nine steps of PDF extraction, the importers, the loop of rejections and review, and the four kinds of downstream output, in one SVG.")}</p>
         <p class="xs muted">${T("源文件 docs/diagrams/pipeline.html；改动后用 make diagram 重新导出中英文两版。", "Source: docs/diagrams/pipeline.html; make diagram re-exports both the Chinese and the English version.")}</p>
@@ -725,7 +725,7 @@ function render() {
   if (tour.io) { tour.io.disconnect(); tour.io.observe($(".map-card")); }
   if (K.hash().stage) requestAnimationFrame(() => $("#stages").scrollIntoView());
 }
-K.mount({ title: () => T("管线 · pdf2jsonl", "Pipeline · pdf2jsonl"), render });
+K.mount({ title: () => T("管线 · BreedTrace", "Pipeline · BreedTrace"), render });
 </script>
 </body>
 </html>

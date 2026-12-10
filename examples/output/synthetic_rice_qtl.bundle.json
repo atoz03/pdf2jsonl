@@ -244,7 +244,7 @@
             "asset_kind": "raw_pdf",
             "asset_size_bytes": 3131,
             "asset_sha256": "73754bef99491d4c01763d1f5d54bf3143edbf61652eb8bfbb959da4335a4819",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "qc_failure_codes": [
               "RULE_R018"
             ],
@@ -287,7 +287,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -367,7 +367,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -429,7 +429,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -482,7 +482,7 @@
             "record_grain": "observation_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -541,7 +541,7 @@
             "record_grain": "observation_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -594,7 +594,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -648,7 +648,7 @@
             "record_version": 1,
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -725,7 +725,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "qc_failure_codes": [
               "EVIDENCE_PAGE_CORRECTED",
               "RULE_R037"
@@ -805,7 +805,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -886,7 +886,7 @@
             "record_grain": "observation_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -945,7 +945,7 @@
             "record_grain": "observation_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -990,7 +990,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -1033,7 +1033,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -1079,7 +1079,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -1116,7 +1116,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -1150,7 +1150,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "schema_name": "breeding-literature-record",
             "extraction_profile": "pdf_extraction",
             "source_part": "main_text"
@@ -1196,7 +1196,7 @@
             "record_grain": "evidence_unit",
             "extraction_run_id": "run_example",
             "source_uri": "https://doi.org/10.0000/synthetic.2026.001",
-            "qc_rule_set_version": "breeding-literature-record@3.8.0+pdf2jsonl@0.6.0",
+            "qc_rule_set_version": "breeding-literature-record@3.8.0+breedtrace@0.6.0",
             "qc_failure_codes": [
               "CANDIDATE_LINK_UNRESOLVED"
             ],

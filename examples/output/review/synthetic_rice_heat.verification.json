@@ -88,12 +88,12 @@
   "unknown_task_ids": [],
   "input": {
     "file": "synthetic_rice_heat.jsonl",
-    "sha256": "f7062917efc076b20ba73351212bdebd3390691e50312aa4be295a39ce1f7292",
+    "sha256": "88c828b6aa1e2578b5af41d7a791a58bea85860f1952486f42f728a4e494b13d",
     "verdicts_file": "synthetic_rice_heat.verify.verdicts.json",
-    "verdicts_sha256": "0f7a935ad77bbe29be6f7dce90a2849ebef2daa85ca5516664a78876254649cb"
+    "verdicts_sha256": "7757575a9e29927202d15e9aecefa6bd569a55d9ea08482b0cc9c96537da4cd2"
   },
   "output": {
     "file": "synthetic_rice_heat.verified.jsonl",
-    "sha256": "5f84225735ab25614dddce134c02191262901be0811d98bbc2410326c37f2e8e"
+    "sha256": "5d55f9a2d1223187f8aefb812284c0ed25e9b8daec78fa3c2117194360d2d7d4"
   }
 }

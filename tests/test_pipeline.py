@@ -1,4 +1,4 @@
-"""pdf2jsonl end to end: evidence verification, repairs, outputs, agent mode and version pinning."""
+"""BreedTrace end to end: evidence verification, repairs, outputs, agent mode and version pinning."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ import pytest
 
 from breeding_contract import validate_record
 from breeding_contract.runtime_schemas import runtime_errors
-from pdf2jsonl_skill.pipeline import PipelineError, RunOptions, finalize, prepare, run
+from breedtrace_skill.pipeline import PipelineError, RunOptions, finalize, prepare, run
 
 from conftest import EXAMPLE_CANDIDATES, EXAMPLE_PDF, read_jsonl, run_skill
 

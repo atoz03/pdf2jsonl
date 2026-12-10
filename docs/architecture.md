@@ -12,7 +12,7 @@ repair, migration).
  ┌─────────────────────────────────┐   bdc release   ┌────────────────────────┐
  │ field_catalog/field_catalog.yaml│ ──────────────► │ releases/<X.Y.Z>/      │ ◄── resolve_schema("latest"|"X.Y.Z")
  │ vocabularies/*.yaml             │   (hash-pinned) │   contract.json        │        │
- │ profiles/*.yaml                 │                 │   record.schema.json   │        ├── pdf2jsonl Skill
+ │ profiles/*.yaml                 │                 │   record.schema.json   │        ├── BreedTrace Skill
  │ VERSION, CHANGELOG.md           │                 │   profiles/*.json      │        ├── bdc validate / migrate / bundle
  └─────────────────────────────────┘                 │   RELEASE.json         │        └── downstream (Python API / JSON Schema)
           │ bdc generate                            └────────────────────────┘
@@ -28,7 +28,7 @@ documentation examples do not change the contract or release hashes.
 Records are the hub between the ways in and the ways out (`docs/downstream.md`):
 
 ```
- paper (PDF) ── pdf2jsonl Skill ──┐                            ┌─► statements, triples, graph   (knowledge graph)
+ paper (PDF) ── BreedTrace Skill ──┐                            ┌─► statements, triples, graph   (knowledge graph)
  (main text + supplements)        ├─► records (JSONL, hooks) ──┼─► research workflow
  existing data ── bdc migrate ────┘        bdc derive          ├─► corpus with entity offsets
  (legacy · omics · merged)             │                       ├─► cloze QA seeds
@@ -70,10 +70,10 @@ with status `unreleased`, so development output can never claim to be a release.
 | Verification | `verify.py` | `bdc verify tasks` / `apply` (`docs/review.md`): one task per record and per link for an independent verifier; verdicts move the review fields only, never content |
 | Source completeness | Skill `completeness.py` | References of the main text to supplementary items and parts, compared with the files supplied (`source_parts` in the report) |
 | Runtime schemas | `schemas/runtime/`, `runtime_schemas.py` | Formats of manifests, validation reports, error records, bundles, migration reports, verification reports |
-| Skill | `skills/pdf2jsonl/` | Workflow (`SKILL.md`), brief template (`prompts/`), runtime (`scripts/pdf2jsonl_skill/`) |
+| Skill | `skills/breedtrace/` | Workflow (`SKILL.md`), brief template (`prompts/`), runtime (`scripts/breedtrace_skill/`) |
 | Site | `scripts/make_site.py`, `scripts/make_dashboard.py`, `scripts/site_shell.py`, `site/pages/`, `site/kit/` | The Pages site: overview, pipeline, walk-through, downstream outputs, paper dashboard, importers, field catalog, contract reference |
 
-## The pdf2jsonl pipeline
+## The BreedTrace pipeline
 
 ```
 paper.pdf

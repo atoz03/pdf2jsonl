@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>规范 · pdf2jsonl</title>
+<title>规范 · BreedTrace</title>
 <meta name="description" content="The breeding-literature record contract: functions and key roles, availability, record kinds, profiles, the evidence chain, vocabularies, rules, ambiguities and releases.">
 <!--__HEAD__-->
 <style>
@@ -97,7 +97,7 @@
 .src-btn { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); display: inline-flex; gap: 5px; align-items: center; }
 .src-btn:hover { border-color: var(--kc); color: var(--ink); }
 .src-btn i { width: 7px; height: 7px; border-radius: 50%; background: var(--sc); }
-.s-curated { --sc: var(--c4); } .s-pdf2jsonl { --sc: var(--brand); } .s-legacy { --sc: var(--c7); } .s-omics { --sc: var(--c5); } .s-merged { --sc: var(--c2); }
+.s-curated { --sc: var(--c4); } .s-breedtrace { --sc: var(--brand); } .s-legacy { --sc: var(--c7); } .s-omics { --sc: var(--c5); } .s-merged { --sc: var(--c2); }
 .prof { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .prof h3 { font: 700 14.5px var(--mono); display: flex; justify-content: space-between; gap: 10px; }
 .prof h3 span { font-family: var(--sans); font-size: 22px; font-weight: 760; letter-spacing: -.02em; }
@@ -287,7 +287,7 @@ function availabilityHTML() {
 }
 
 // ---------------------------------------------------------------- 04 record kinds, profiles
-const SRC_LABEL = { curated: ["人工示例", "curated"], pdf2jsonl: ["pdf2jsonl 输出", "pdf2jsonl output"], legacy: ["legacy 导入", "legacy import"], omics: ["omics 导入", "omics import"], merged: ["merged 导入", "merged import"] };
+const SRC_LABEL = { curated: ["人工示例", "curated"], breedtrace: ["BreedTrace 输出", "BreedTrace output"], legacy: ["legacy 导入", "legacy import"], omics: ["omics 导入", "omics import"], merged: ["merged 导入", "merged import"] };
 function kindsHTML() {
   return `<div class="grid g3">${Object.entries(C.record_kinds).map(([k, v]) => {
     const ex = DATA.gallery.map((g, i) => [g, i]).filter(([g]) => g.record.common.record_kind === k);
@@ -296,7 +296,7 @@ function kindsHTML() {
       <p>${esc(v.description_zh || "")}</p>
       <div class="ex"><small>${T("示例", "Examples")}</small>${ex.map(([g, i]) => `<button type="button" class="src-btn s-${esc(g.source)}" data-ex="${i}"><i></i>${esc(T(...(SRC_LABEL[g.source] || [g.source, g.source])))}</button>`).join("") || `<span class="xs muted">—</span>`}</div></div>`;
   }).join("")}</div>
-  <p class="small muted" style="margin-top:12px">${T("每种记录类型、每种来路各一条有效记录：人工示例、pdf2jsonl 输出和三种导入。每条都带 schema_name 与 schema_version、稳定的 record_id 和出处，缺失的值直接省略。", "One valid record per kind and way in: curated examples, pdf2jsonl output and each importer. Every record carries schema_name and schema_version, a stable record_id and provenance, and omits missing values.")}</p>`;
+  <p class="small muted" style="margin-top:12px">${T("每种记录类型、每种来路各一条有效记录：人工示例、BreedTrace 输出和三种导入。每条都带 schema_name 与 schema_version、稳定的 record_id 和出处，缺失的值直接省略。", "One valid record per kind and way in: curated examples, BreedTrace output and each importer. Every record carries schema_name and schema_version, a stable record_id and provenance, and omits missing values.")}</p>`;
 }
 function profilesHTML() {
   return `<div class="grid g4">${Object.entries(C.profiles).map(([k, p]) => `<div class="card prof reveal"><h3>${esc(k)}<span>${p.fields}</span></h3>
@@ -511,7 +511,7 @@ function watchToc() {
   }), { rootMargin: "-40% 0px -55% 0px" });
   SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el) tocIO.observe(el); });
 }
-K.mount({ title: () => T("规范 · pdf2jsonl", "Contract · pdf2jsonl"), render });
+K.mount({ title: () => T("规范 · BreedTrace", "Contract · BreedTrace"), render });
 </script>
 </body>
 </html>

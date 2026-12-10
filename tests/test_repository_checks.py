@@ -69,9 +69,9 @@ def test_documentation_examples_follow_version_and_preserve_false_and_zero(repo_
 
 
 def test_skill_must_not_hard_code_field_paths(repo_copy):
-    md = repo_copy / "skills/pdf2jsonl/SKILL.md"
+    md = repo_copy / "skills/breedtrace/SKILL.md"
     md.write_text(md.read_text(encoding="utf-8") + "\nAlways fill common.source_page.\n", encoding="utf-8")
-    py = repo_copy / "skills/pdf2jsonl/scripts/pdf2jsonl_skill/repair.py"
+    py = repo_copy / "skills/breedtrace/scripts/breedtrace_skill/repair.py"
     py.write_text(py.read_text(encoding="utf-8") + '\nPAGE = "common.source_page"\n', encoding="utf-8")
     errs = errors(repo_copy)
     assert any("SKILL.md hard-codes field paths" in e for e in errs)
@@ -79,7 +79,7 @@ def test_skill_must_not_hard_code_field_paths(repo_copy):
 
 
 def test_skill_must_not_pin_contract_versions(repo_copy):
-    md = repo_copy / "skills/pdf2jsonl/prompts/extraction_brief.md"
+    md = repo_copy / "skills/breedtrace/prompts/extraction_brief.md"
     md.write_text(md.read_text(encoding="utf-8") + "\nUse contract 3.1.0.\n", encoding="utf-8")
     assert any("pins contract version 3.1.0" in e for e in errors(repo_copy))
 

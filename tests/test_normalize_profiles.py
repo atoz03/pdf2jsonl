@@ -101,7 +101,7 @@ def test_value_presence_roles_cannot_be_empty(root):
 
 
 def test_every_profile_fill_rule_is_implemented(root):
-    from pdf2jsonl_skill.fill_rules import IMPLEMENTED_RULES
+    from breedtrace_skill.fill_rules import IMPLEMENTED_RULES
     rc = resolve_schema("latest", root)
     for name in rc.profile_names():
         missing = set(rc.profile(name).get("fill_rules") or []) - set(IMPLEMENTED_RULES)

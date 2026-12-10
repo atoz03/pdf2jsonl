@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>论文看板 · pdf2jsonl</title>
+<title>论文看板 · BreedTrace</title>
 <meta name="description" content="Every paper with its runs: records, the quote of each on its page, semantic verification, validation issues, run history and exports.">
 <!--__HEAD__-->
 <style>
@@ -366,7 +366,7 @@ function renderTab() {
   else if (st.tab === "history") box.innerHTML = historyHTML(p, r);
   else if (!r) box.innerHTML = empty(p.tasks.length ? T("抽取任务已准备", "The extraction is prepared") : T("尚未运行抽取", "Not extracted yet"),
     p.tasks.length ? T("任务正在等待模型候选或 finalize。完成后重新生成看板即可查看结果。", "The task waits for the model's candidates or for finalize. Rebuild the dashboard afterwards to see the results.")
-      : T("这篇 PDF 已被收录，运行 pdf2jsonl 后即可查看抽取记录。", "The PDF is in the repository; run pdf2jsonl to see its records here."), "clock");
+      : T("这篇 PDF 已被收录，运行 BreedTrace 后即可查看抽取记录。", "The PDF is in the repository; run BreedTrace to see its records here."), "clock");
   else if (st.tab === "records") { box.innerHTML = recordsBarHTML(r) + `<div id="rec-table"></div>`; renderRecordTable(); }
   else if (st.tab === "relations") box.innerHTML = relationsHTML(r);
   else if (st.tab === "workflow") { box.innerHTML = workflowHTML(r); const w = r.derived?.workflow; if (w?.nodes?.length) K.workflow($("#wf-graph"), w, { onNode: id => { const x = recordFor(id); if (x) openRecord(x); } }); scrollHint($("#wf-graph .wf-scroll")); }
@@ -745,7 +745,7 @@ function openGuide() {
     body: `<div class="guide">
       <div><div><h3>${T("将 PDF 放入仓库", "Put the PDF into the repository")}</h3><p>${T("建议放在 <code>papers/</code>。尚未抽取的文献也会出现在论文列表中；补充材料随正文一起放入，运行时以 <code>--supplement</code> 声明，看板会把它显示为论文的一部分。", "Preferably under <code>papers/</code>. Papers not yet extracted appear in the list too; put supplements next to the paper and declare them with <code>--supplement</code>, and the dashboard shows them as a part of the paper.")}</p></div></div>
       <div><div><h3>${T("运行抽取", "Run the extraction")}</h3><p>${T("默认的智能体模式：先准备，由模型按简报写出候选，再执行同一条命令收尾。", "In the default agent mode the first call prepares, the model writes the candidates from the brief, and the same command then finalizes.")}</p>
-        ${K.term(["skills/pdf2jsonl/scripts/pdf2jsonl papers/paper.pdf \\\n    --out-dir out/paper --bundle"])}</div></div>
+        ${K.term(["skills/breedtrace/scripts/breedtrace papers/paper.pdf \\\n    --out-dir out/paper --bundle"])}</div></div>
       <div><div><h3>${T("（可选）语义校验", "(Optional) semantic verification")}</h3><p>${T("独立校验者判断引文是否陈述了该取值、两条记录是否以该方式相连，并给出记录冲突与疑似漏抽。复核状态以 <code>&lt;stem&gt;.verified.jsonl</code> 为准，看板读取它，不自行改写记录。", "An independent verifier judges whether each quote states its value and whether two records are connected that way, and lists conflicts and possible omissions. The review status comes from <code>&lt;stem&gt;.verified.jsonl</code>; the dashboard reads it and rewrites nothing.")}</p>
         ${K.term(["bdc verify tasks out/paper/paper.jsonl --out out/paper/review", "bdc verify apply out/paper/paper.jsonl \\\n    out/paper/review/paper.verify.verdicts.json \\\n    --out out/paper/review --manifest out/paper/paper.manifest.json"])}</div></div>
       <div><div><h3>${T("重新生成，然后刷新页面", "Rebuild, then reload")}</h3><p>${T("看板展示生成时的数据快照，不会自行启动模型或修改论文数据。", "The dashboard is a snapshot taken when it is built; it never starts a model or changes the data.")}</p>
@@ -828,7 +828,7 @@ function render() {
   if (h.rec) { const x = recordFor(h.rec); if (x) openRecord(x); }
 }
 function chooseRun(id) { st.run = id; st.kind = st.review = st.warn = st.nature = st.assertion = "all"; st.q = ""; st.pages = {}; setHash(); $("#det").innerHTML = detailHTML(); renderTab(); }
-K.mount({ title: () => T("论文看板 · pdf2jsonl", "Papers · pdf2jsonl"), render });
+K.mount({ title: () => T("论文看板 · BreedTrace", "Papers · BreedTrace"), render });
 </script>
 </body>
 </html>

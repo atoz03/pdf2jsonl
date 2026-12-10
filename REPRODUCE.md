@@ -29,8 +29,8 @@
 ## 一次性安装
 
 ```bash
-git clone https://github.com/atoz03/pdf2jsonl.git
-cd pdf2jsonl
+git clone https://github.com/atoz03/pdf2jsonl.git BreedTrace
+cd BreedTrace
 git switch <提交/分支或 PR 的 head>
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -121,7 +121,7 @@ test，或 `build_rice_stress_panel.py` 的 hash-less 构建，不能声称完�
 ### 可直接使用的提示词
 
 ```text
-你是复现操作员。请复现 pdf2jsonl 的水稻抗逆抗病 dashboard，不要改数据、不要用别的论文替代输入。
+你是复现操作员。请复现 BreedTrace 的水稻抗逆抗病 dashboard，不要改数据、不要用别的论文替代输入。
 
 仓库：https://github.com/atoz03/pdf2jsonl
 版本：<填写 PR head / commit / tag，例如 4.0.0 的 commit>

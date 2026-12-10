@@ -374,7 +374,7 @@ code.seq {{ color:#8ff0d0; }}
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <a class="brand" href="#main"><span class="mark">p2j</span><span><b>pdf2jsonl</b><small>育种文献数据契约</small></span></a>
+  <a class="brand" href="#main"><span class="mark">BT</span><span><b>BreedTrace</b><small>育种文献数据契约</small></span></a>
   <nav class="topnav"><a class="active" href="#main">研究视图</a><a href="#" data-top-tab="evidence">证据</a><a href="#" data-open-aggregate>多文聚合</a><a href="#" data-top-tab="sources">来源</a></nav>
   <div class="topright"><span class="ver-pill">v4.0.0 · RBL1</span></div>
 </div></div>

@@ -15,7 +15,7 @@ from breeding_contract.derive import Deriver
 from breeding_contract.functions import added_functions, field_facets, source_functions
 from breeding_contract.omics import migrate_omics_file
 from breeding_contract.util import dumps_json, get_path, load_yaml, set_path
-from pdf2jsonl_skill.pipeline import RunOptions, run
+from breedtrace_skill.pipeline import RunOptions, run
 
 from conftest import EXAMPLE_CANDIDATES, EXAMPLE_PDF, read_jsonl, run_bdc, run_skill
 

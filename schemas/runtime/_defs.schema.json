@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://breeding-contract.local/schemas/runtime/_defs.schema.json",
-  "title": "Shared definitions for pdf2jsonl runtime outputs",
+  "title": "Shared definitions for BreedTrace runtime outputs",
   "$defs": {
     "sha256": {
       "type": "string",

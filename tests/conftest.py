@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_SCRIPTS = ROOT / "skills/pdf2jsonl/scripts"
+SKILL_SCRIPTS = ROOT / "skills/breedtrace/scripts"
 for p in (ROOT / "src", SKILL_SCRIPTS):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
@@ -48,9 +48,10 @@ def run_skill(repo: Path, *args: str, env: dict | None = None, check: bool = Fal
     """Run the Skill launcher of ``repo`` (the real repo or a copy) with this interpreter."""
     e = {**os.environ, "BDC_PYTHON": sys.executable, "BREEDING_CONTRACT_HOME": str(repo),
          "SOURCE_DATE_EPOCH": "1790000000", **(env or {})}
+    e.pop("BREEDTRACE_BACKEND", None)
     e.pop("PDF2JSONL_BACKEND", None)
     e.pop("PYTHONPATH", None)
-    return subprocess.run([str(repo / "skills/pdf2jsonl/scripts/pdf2jsonl"), *args], capture_output=True, text=True,
+    return subprocess.run([str(repo / "skills/breedtrace/scripts/breedtrace"), *args], capture_output=True, text=True,
                           env=e, check=check)
 
 

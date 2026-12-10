@@ -89,7 +89,7 @@ def hero(english=False):
 '''
     svg += text(155,206,'PDF',16,GREEN,700,extra='transform="rotate(-7 155 206)"')
     svg += text(1080,168,'JSONL',15,GREEN,700,extra='transform="rotate(5 1080 168)"')
-    svg += text(326,72,'PDF2JSONL  /  BREEDING DATA',14,GREEN,700,extra='letter-spacing="1.8"')
+    svg += text(326,72,'BreedTrace  /  BREEDING DATA',14,GREEN,700,extra='letter-spacing="1.8"')
     svg += text(324,139,main[0],42,INK,760)
     svg += text(324,191,main[1],42,INK,760)
     svg += text(326,233,sub,21,'#7d8b77',500)

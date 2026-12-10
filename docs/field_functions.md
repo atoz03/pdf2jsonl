@@ -152,7 +152,7 @@ does not point at a method) is dropped. The linking record gets a warning (`CAND
 
 ### The audit: `bdc audit` and `argument_structure`
 
-`bdc audit records.jsonl`, and the `argument_structure` block of every pdf2jsonl validation report, list each
+`bdc audit records.jsonl`, and the `argument_structure` block of every BreedTrace validation report, list each
 record that asserts something:
 
 - the elements it states itself;

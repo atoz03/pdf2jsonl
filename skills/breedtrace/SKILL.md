@@ -1,26 +1,26 @@
 ---
-name: pdf2jsonl
+name: breedtrace
 description: Extract atomic, evidence-anchored JSONL records from breeding / plant-genetics literature PDFs under the versioned data contract of this repository (field catalog, profiles, vocabularies, rules). Use when asked to convert papers (PDF) into JSONL, to extract QTL/GWAS/phenotype/method facts with provenance, or to validate/bundle such JSONL.
 ---
 
-# pdf2jsonl
+# BreedTrace
 
 This Skill is the operational entry point to the **breeding data contract**. The repository owns the contract
 (field catalog → schema, profiles, vocabularies, rules, releases). This file only describes the workflow. It
 deliberately lists **no fields and no versions**: both are resolved at runtime from `releases/`. Everything you
 need for one paper is written into a generated brief.
 
-Launcher: `scripts/pdf2jsonl` in this skill directory. It works through a symlink, and uses the repository
-`.venv` when present. Run `scripts/pdf2jsonl --help` for all options.
+Launcher: `scripts/breedtrace` in this skill directory. It works through a symlink, and uses the repository
+`.venv` when present. Run `scripts/breedtrace --help` for all options.
 
 ## Workflow (agent mode — you are the extraction model)
 
 1. **Resolve the contract.** Say which version and profile you will use:
-   `scripts/pdf2jsonl resolve --schema-version latest --profile pdf_extraction`
+   `scripts/breedtrace resolve --schema-version latest --profile pdf_extraction`
    Use `latest` unless the user names a version. For reproducing an earlier run, pass the exact version
    recorded in its `*.manifest.json`. Other profiles (see the output of `resolve`) are chosen with `--profile`.
 2. **Prepare.**
-   `scripts/pdf2jsonl paper.pdf --profile pdf_extraction --schema-version latest --out-dir out/`
+   `scripts/breedtrace paper.pdf --profile pdf_extraction --schema-version latest --out-dir out/`
    The command exits with status 3 and creates `out/paper.work/`, containing `brief.md`, `pages.txt`,
    `candidate.schema.json` and `request.json`. The request pins the resolved version.
    For scanned PDFs, pass an OCR/MinerU text layer with `--text-layer paper.pages.jsonl`.
@@ -50,7 +50,7 @@ Launcher: `scripts/pdf2jsonl` in this skill directory. It works through a symlin
    record then reads `experiment_reported` instead of `candidate`, and the association record keeps its own
    evidence. For a review, put the original-study lead the text prints into the field the brief lists for it —
    a review's paraphrase is marked `review_report` and must not look like its own experiment.
-4. **Finalize.** Run the same command as in step 2 again (or `scripts/pdf2jsonl finalize out/paper.work`).
+4. **Finalize.** Run the same command as in step 2 again (or `scripts/breedtrace finalize out/paper.work`).
    The pipeline then:
    - verifies every quote against the PDF text;
    - assembles records: identifiers, locators, schema version, normalized values and review fields are
@@ -129,8 +129,8 @@ Launcher: `scripts/pdf2jsonl` in this skill directory. It works through a symlin
 - `--backend module:callable`: plug in your own extractor (for example an LLM API client). It receives
   `(doc, profile, rc, options)` and returns the candidates document. The same verification and validation apply.
 - `--backend mock`: a deterministic rule-based smoke test with no model.
-- `scripts/pdf2jsonl validate out/paper.jsonl`: validates each record against the version it declares.
-- `scripts/pdf2jsonl bundle out/paper.jsonl [--legacy-v1]`: derives the per-paper `document_bundle` view.
+- `scripts/breedtrace validate out/paper.jsonl`: validates each record against the version it declares.
+- `scripts/breedtrace bundle out/paper.jsonl [--legacy-v1]`: derives the per-paper `document_bundle` view.
 - `bdc derive out/paper.jsonl --out derived/` and `bdc audit out/paper.jsonl` (repository CLI): relational tables,
   statements, triples, a property graph, the research workflow, an entity-annotated corpus and QA seeds, and
   the evidence-chain and workflow audits on any record set.

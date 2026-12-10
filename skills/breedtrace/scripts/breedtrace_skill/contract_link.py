@@ -3,7 +3,7 @@
 The Skill never carries field definitions. It imports the repository's ``breeding_contract`` package and
 resolves releases from ``releases/``. Resolution order for the repository root:
 ``$BREEDING_CONTRACT_HOME`` → the repository containing this file (symlinks are followed, so
-``~/.claude/skills/pdf2jsonl -> <repo>/skills/pdf2jsonl`` works).
+``~/.claude/skills/breedtrace -> <repo>/skills/breedtrace`` works).
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def repo_root() -> Path:
     for c in candidates:
         if (c / "field_catalog/field_catalog.yaml").is_file() and (c / "releases").is_dir():
             return c
-    raise RuntimeError("pdf2jsonl: cannot find the contract repository; set BREEDING_CONTRACT_HOME")
+    raise RuntimeError("breedtrace: cannot find the contract repository; set BREEDING_CONTRACT_HOME")
 
 
 def ensure_contract_importable() -> Path:

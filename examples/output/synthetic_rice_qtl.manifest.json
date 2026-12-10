@@ -62,7 +62,7 @@
     "candidates_sha256": "b0602804db9d8b386f31629e2609ba3c75d1a964202555d4e18ce69d2cf3ecca"
   },
   "pipeline": {
-    "name": "pdf2jsonl",
+    "name": "breedtrace",
     "version": "0.6.0",
     "contract_tooling": "1.1.0"
   },
@@ -90,7 +90,7 @@
   "outputs": {
     "records": {
       "file": "synthetic_rice_qtl.jsonl",
-      "sha256": "5056263099fa4b47746c54dc114424045bb9984879fd9a066db939daa5ccd58b"
+      "sha256": "a8466d0cf1610a186ea19053496e08c53e357677aa986d5b56e305f3f28b38f7"
     },
     "errors": {
       "file": "synthetic_rice_qtl.errors.jsonl",
@@ -102,7 +102,7 @@
     },
     "bundle": {
       "file": "synthetic_rice_qtl.bundle.json",
-      "sha256": "32118fb251755fbae0fb708b21d97b71e07138d042719542f363d718260b5aaf"
+      "sha256": "45068ced54ff61f59ef859544584d0d263c70020b4cfa17e3cde6d6be9abe62c"
     }
   },
   "source_parts": {

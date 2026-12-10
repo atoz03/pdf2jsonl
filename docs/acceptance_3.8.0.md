@@ -23,7 +23,7 @@
 | qtl_overlap | 3.8.0 | 正文 | 2 | 2 | 0 | 0 | 0 | — |
 | review | 3.8.0 | 正文 | 3 | 3 | 0 | 0 | 4 | rule ×4 |
 
-数据来源：每格一次 `run()`，与 `pdf2jsonl` 命令行同一管线；`待审` 是 `pending_review` 记录数，`非阻断提示` 是 `counts.warnings.informational`。
+数据来源：每格一次 `run()`，与 `breedtrace` 命令行同一管线；`待审` 是 `pending_review` 记录数，`非阻断提示` 是 `counts.warnings.informational`。
 
 ## 三、验收项
 
@@ -86,7 +86,7 @@
 
 ## 六、方法与限制
 
-- 矩阵与 CLI 走同一条管线（`pdf2jsonl_skill.pipeline.run`），每格独立运行、独立输出目录；`tests/test_acceptance.py` 复用同一矩阵，所以报告与 CI 不会各说各话。
+- 矩阵与 CLI 走同一条管线（`breedtrace_skill.pipeline.run`），每格独立运行、独立输出目录；`tests/test_acceptance.py` 复用同一矩阵，所以报告与 CI 不会各说各话。
 - 夹具是仓库内的合成短文（`tests/fixtures/acceptance/`），不是试点语料；它们的作用是让五个重点案例各自可断言。真实六篇论文的对照数字见 `dashboard.html`，两者互补而非替代。
 - 旧版本取仓库里可解析的上一版 3.6.0（3.7.0 未进入发布索引）：它没有 `relation_resolution`、`claim_strength`、`validation_status` 与 `evidence_origin`，正好用来验证新版确实多出了这些判断。
 - **人工复核耗时不在本报告内**：计时需要人在屏幕前完成，第四节的最后一列留给复核人填写；脚本只记录待审项本身（数量、类别、原因、原文），这些是可复跑的。

@@ -1,6 +1,8 @@
-# 🌾 pdf2jsonl
+# 🌾 BreedTrace
 
 **简体中文** | [English](README.en.md)
+
+项目原名 `pdf2jsonl`。升级后请用 `breedtrace` 命令和 `skills/breedtrace`；已安装的旧命令仍可调用。
 
 ![稻穗、发芽的论文与笑脸数据卡片：育种论文长成可追溯的 JSONL 数据](docs/assets/readme-hero.svg)
 
@@ -42,7 +44,7 @@
 | [论文看板](https://atoz03.github.io/pdf2jsonl/papers.html) | 按论文查看 PDF、每次运行的记录、原文证据、研究流程、语义校验与复核问题；校验提示按“取值核验 / 填写规则 / 记录链接 / 来源完整性”分组并可逐条筛选，结果可下载 |
 | [存量导入](https://atoz03.github.io/pdf2jsonl/importers.html) | legacy、omics、merged 三种已有格式的导入器：映射覆盖、示例运行、问题登记 |
 | [字段目录](https://atoz03.github.io/pdf2jsonl/fields.html) | **439 个字段**：含义、类型、JSON 示意、键角色、服务功能、功能分类标签（可多选）和来源 |
-| [规范](https://atoz03.github.io/pdf2jsonl/contract.html) | 记录类型、画像、受控词表、填写规则、歧义登记和版本历史；各来源（人工整理、pdf2jsonl、三种导入）的记录并排对照 |
+| [规范](https://atoz03.github.io/pdf2jsonl/contract.html) | 记录类型、画像、受控词表、填写规则、歧义登记和版本历史；各来源（人工整理、BreedTrace、三种导入）的记录并排对照 |
 
 本地预览执行 `make site`，然后打开 `_site/index.html`。`make dashboard` 生成**简化研究视图**：
 默认逐篇查看，每篇只保留“表型—基因—种群”三元关系、完整证据链和文章包；可切换到全库大网，
@@ -81,7 +83,7 @@ PDF 不随仓库分发；来源 URL 与 SHA256 写在 `examples/rbl1/README.md`�
 ## 🧭 一次抽取，多种下游
 
 ```
-论文 PDF ── pdf2jsonl ──┐                          ┌─► 关系语句 · 三元组 · 属性图（知识图谱）
+论文 PDF ── BreedTrace ──┐                          ┌─► 关系语句 · 三元组 · 属性图（知识图谱）
 （正文 + 补充材料）     ├─► 记录（JSONL，带钩子）──┼─► 研究流程（问题 → 假设 → 步骤 → 结果）
 已有数据 ── bdc migrate ┘        bdc derive        ├─► 带实体偏移标注的语料
                                                    ├─► 完形问答种子
@@ -122,7 +124,7 @@ PDF 不随仓库分发；来源 URL 与 SHA256 写在 `examples/rbl1/README.md`�
 | `mappings/` | 各种已有数据格式到当前规范的逐叶映射及问题登记，供 `bdc migrate` 使用 |
 | `sources/` | 不可变的原始输入，详见 [`sources/SOURCES.md`](sources/SOURCES.md) |
 | `src/breeding_contract/` | 编译、发布、版本解析、校验、导入、打包、派生、审计及复核工具（`bdc` CLI） |
-| `skills/pdf2jsonl/` | Skill 说明、抽取任务模板及运行入口 `scripts/pdf2jsonl` |
+| `skills/breedtrace/` | Skill 说明、抽取任务模板及运行入口 `scripts/breedtrace` |
 | `docs/` | 架构、版本、来源分析、导入、下游派生及字段功能说明；`docs/generated/` 由源文件生成（含[字段定义与示例](docs/generated/field_definitions.md)） |
 | `docs/field_examples.yaml` | 逐字段维护的示意值，用于生成和校验字段定义文档 |
 | `docs/field_classification.yaml` | 逐字段功能标签：研究内容1、研究内容2、迭代优化、通用字段，支持多选 |
@@ -172,7 +174,7 @@ make test         # pytest
 
 ```powershell
 python -m pip install -e ".[pdf]"
-pdf2jsonl papers serve --library-dir "D:\papers"
+breedtrace papers serve --library-dir "D:\papers"
 ```
 
 把 `D:\papers` 换成已有的 PDF 目录。`--library-dir` 可重复传入。打开[论文检索页面](http://127.0.0.1:8765/)，输入关键词、题名或 DOI，按年份筛选，用「上一页」「下一页」翻页。点单篇「下载」或「下载本页所选」。使用期间保持启动窗口运行。
@@ -185,11 +187,11 @@ pdf2jsonl papers serve --library-dir "D:\papers"
 也可以用命令行检索 OpenAlex 并按结果编号下载。
 
 ```powershell
-pdf2jsonl papers search "soybean seed protein QTL" --from-year 2018 --to-year 2024 --page 1 --limit 25 --library-dir "D:\papers" --out out/papers/search.json
-pdf2jsonl papers download --from out/papers/search.json --select 1,3 --library-dir "D:\papers"
+breedtrace papers search "soybean seed protein QTL" --from-year 2018 --to-year 2024 --page 1 --limit 25 --library-dir "D:\papers" --out out/papers/search.json
+breedtrace papers download --from out/papers/search.json --select 1,3 --library-dir "D:\papers"
 ```
 
-下载后的 PDF 可以直接交给 `pdf2jsonl prepare`。
+下载后的 PDF 可以直接交给 `breedtrace prepare`。
 
 给 Agent 时，写明关键词、起止年份（含两端）、下载上限和查重目录。需要抽取并生成完整论文看板时，指定 `--schema-version 4.0.1` 和 `--profile pdf_extraction`，把 PDF 与抽取输出放在仓库内的扫描目录中。生成看板时用 `python scripts/make_dashboard.py --scan out/papers --out out/paper-dashboard.html`。
 
@@ -215,12 +217,12 @@ python -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -e '.[dev]'                # dev 已包含 pypdf / openpyxl
 
-# 下面的命令使用安装后的 pdf2jsonl console script。
+# 下面的命令使用安装后的 breedtrace console script。
 # 如果不在 PATH，可在仓库根目录改用：
-# PYTHONPATH=src:skills/pdf2jsonl/scripts python -m pdf2jsonl_skill.cli prepare ...
+# PYTHONPATH=src:skills/breedtrace/scripts python -m breedtrace_skill.cli prepare ...
 # Windows 的 PYTHONPATH 分隔符是 ;
 
-pdf2jsonl prepare "papers/my-paper.pdf" \
+breedtrace prepare "papers/my-paper.pdf" \
   --profile association_extraction \
   --schema-version 4.0.1 \
   --out-dir out/my-paper \
@@ -230,7 +232,7 @@ pdf2jsonl prepare "papers/my-paper.pdf" \
 有补充材料时一次给它：
 
 ```bash
-pdf2jsonl prepare "papers/my-paper.pdf" \
+breedtrace prepare "papers/my-paper.pdf" \
   --supplement "papers/my-paper-supplement.pdf" \
   --profile association_extraction --schema-version 4.0.1 \
   --out-dir out/my-paper --work-dir out/my-paper/work
@@ -273,7 +275,7 @@ pdf2jsonl prepare "papers/my-paper.pdf" \
 ### 4. 收尾、校验、看结果
 
 ```bash
-pdf2jsonl finalize out/my-paper/work --out-dir out/my-paper
+breedtrace finalize out/my-paper/work --out-dir out/my-paper
 
 # 查看输出
 ls out/my-paper
@@ -287,7 +289,7 @@ bdc validate out/my-paper/my-paper.jsonl
 如果你已经有一份由其他模型/工具生成的 candidates：
 
 ```bash
-pdf2jsonl run "papers/my-paper.pdf" \
+breedtrace run "papers/my-paper.pdf" \
   --backend candidates --candidates out/my-paper/work/candidates.json \
   --profile association_extraction --schema-version 4.0.1 \
   --out-dir out/my-paper
@@ -303,11 +305,11 @@ pdf2jsonl run "papers/my-paper.pdf" \
 ```bash
 for pdf in papers/*.pdf; do
   stem=$(basename "$pdf" .pdf)
-  pdf2jsonl prepare "$pdf" \
+  breedtrace prepare "$pdf" \
     --profile pdf_extraction --schema-version 4.0.1 \
     --out-dir "out/$stem" --work-dir "out/$stem/work"
   # 对每个 out/$stem/work 交给 agent 写 candidates.json
-  pdf2jsonl finalize "out/$stem/work" --out-dir "out/$stem"
+  breedtrace finalize "out/$stem/work" --out-dir "out/$stem"
 done
 ```
 
@@ -326,15 +328,15 @@ make dashboard-full     # 生成完整论文看板 dashboard.html
 只有当对话 agent 同时具备以下条件时，才可以“聊一句就跑”：
 
 - 能读仓库和 PDF 文件；
-- 能执行 `pdf2jsonl prepare` / `finalize`；
+- 能执行 `breedtrace prepare` / `finalize`；
 - 能读 `brief.md` 并写 `candidates.json`；
 - 能运行 `bdc validate` 和检查 manifest。
 
 否则请按上面的 CLI 步骤执行。一个可复制的完整复现/批处理提示词见
 [REPRODUCE.md](REPRODUCE.md)。
 
-使用 Claude Code 等支持 Skill 的 agent 时，本仓库的 `.claude/skills/pdf2jsonl` 已链接到
-`skills/pdf2jsonl`；用户级安装可把 `~/.claude/skills/pdf2jsonl` 软链接到同一目录。Skill 只是把同一套
+使用 Claude Code 等支持 Skill 的 agent 时，本仓库的 `.claude/skills/breedtrace` 已链接到
+`skills/breedtrace`；用户级安装可把 `~/.claude/skills/breedtrace` 软链接到同一目录。Skill 只是把同一套
 `prepare`/`finalize` 流程交给 agent，仍然需要文件读写和终端权限。
 
 ### Python API

@@ -38,7 +38,7 @@ EPOCH = "1790000000"  # 2026-09-21T14:13:20Z
 # the baseline against another release.
 EXAMPLE_SCHEMA_VERSION = os.environ.get("BDC_EXAMPLE_SCHEMA_VERSION", "3.8.0")
 EX = ROOT / "examples"
-SKILL_SCRIPTS = ROOT / "skills/pdf2jsonl/scripts"
+SKILL_SCRIPTS = ROOT / "skills/breedtrace/scripts"
 
 # The two-file paper (main text + supplement) and what a verifier model returns for its records, keyed by the
 # `ref` of the candidates (examples/papers/synthetic_rice_heat.candidates.json). The verdicts are hand-written
@@ -135,12 +135,12 @@ def curated_records(version: str) -> dict[str, dict]:
     return out
 
 
-def pdf2jsonl(paper: Path, candidates: Path, out: Path, version: str, run_id: str, *extra: str,
+def breedtrace(paper: Path, candidates: Path, out: Path, version: str, run_id: str, *extra: str,
               epoch: str = EPOCH) -> None:
     # Run the Python entry point instead of the bash launcher, so the same script also works on Windows.
     env = {**os.environ, "BREEDING_CONTRACT_HOME": str(ROOT), "SOURCE_DATE_EPOCH": epoch,
            "PYTHONPATH": os.pathsep.join([str(ROOT / "src"), str(SKILL_SCRIPTS)])}
-    subprocess.run([sys.executable, "-m", "pdf2jsonl_skill.cli", "run", str(paper), "--candidates",
+    subprocess.run([sys.executable, "-m", "breedtrace_skill.cli", "run", str(paper), "--candidates",
                     str(candidates), "--out-dir", str(out), "--schema-version", version, "--run-id", run_id, *extra],
                    check=True, env=env, stdout=subprocess.DEVNULL)
 
@@ -196,11 +196,11 @@ def main() -> None:
     for kind, rec in curated_records(version).items():
         (EX / "records" / f"{kind}.jsonl").write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # 2. pdf2jsonl on the synthetic paper with the checked-in candidates (one fabricated quote -> rejected)
+    # 2. breedtrace on the synthetic paper with the checked-in candidates (one fabricated quote -> rejected)
     out = EX / "output"
     shutil.rmtree(out, ignore_errors=True)
     shutil.rmtree(EX / "derived", ignore_errors=True)
-    pdf2jsonl(EX / "papers/synthetic_rice_qtl.pdf", EX / "papers/synthetic_rice_qtl.candidates.json", out, version,
+    breedtrace(EX / "papers/synthetic_rice_qtl.pdf", EX / "papers/synthetic_rice_qtl.candidates.json", out, version,
               "run_example", "--bundle")
 
     # 2b. a paper in two files. With the supplement its methods and Fig. S1 are evidence; the same paper as a
@@ -211,9 +211,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         partial = Path(tmp) / f"{HEAT}.main_only.candidates.json"
         partial.write_text(json.dumps(main_only, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        pdf2jsonl(heat_paper, partial, out / "incomplete", version, "run_example_heat_main_only",
+        breedtrace(heat_paper, partial, out / "incomplete", version, "run_example_heat_main_only",
                   epoch=str(int(EPOCH) - 3600))
-    pdf2jsonl(heat_paper, EX / f"papers/{HEAT}.candidates.json", out, version, "run_example_heat",
+    breedtrace(heat_paper, EX / f"papers/{HEAT}.candidates.json", out, version, "run_example_heat",
               "--supplement", str(EX / f"papers/{HEAT}.supplement.pdf"))
 
     # 2c. verification by a second model (bdc verify), then the derived views of the verified records
