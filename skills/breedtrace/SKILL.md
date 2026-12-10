@@ -1,6 +1,6 @@
 ---
 name: breedtrace
-description: Extract atomic, evidence-anchored JSONL records from breeding / plant-genetics literature PDFs under the versioned data contract of this repository (field catalog, profiles, vocabularies, rules). Use when asked to convert papers (PDF) into JSONL, to extract QTL/GWAS/phenotype/method facts with provenance, or to validate/bundle such JSONL.
+description: Extract and validate evidence-anchored JSONL from breeding / plant-genetics literature PDFs under the versioned data contract of this repository. Use for PDF-to-JSONL conversion, provenance-backed QTL/GWAS/phenotype/method extraction, and paper dashboard generation (生成论文看板).
 ---
 
 # BreedTrace
@@ -125,6 +125,12 @@ Launcher: `scripts/breedtrace` in this skill directory. It works through a symli
 
 ## Other modes
 
+- To show a processed batch in a local dashboard, run `python scripts/make_dashboard.py --root BATCH_DIR --out DASHBOARD.html`
+  from the repository. The batch root contains the PDFs and their extraction output. Repeat `--scan SUBDIR`
+  to select specific input and output folders within that root. “生成看板” and “生成新版看板” use the compact default,
+  with the latest run per paper and a cross-paper trait graph. Pass `--full` only when the user explicitly selects
+  “旧版” or “复杂版” as the dashboard to generate (English: “legacy dashboard” or “full dashboard”). A request for
+  “旧版风格” selects the appearance of the compact dashboard, so use the default command.
 - `--backend candidates --candidates file.json`: finalize candidates that were produced elsewhere.
 - `--backend module:callable`: plug in your own extractor (for example an LLM API client). It receives
   `(doc, profile, rc, options)` and returns the candidates document. The same verification and validation apply.

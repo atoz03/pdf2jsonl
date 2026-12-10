@@ -47,11 +47,11 @@ latest release and the checked-in examples, and deployed from `main`.
 | [Fields](https://atoz03.github.io/pdf2jsonl/fields.html) | All **439 fields**: meaning, type, JSON example, key role, functions, multi-select tags, origin |
 | [Contract](https://atoz03.github.io/pdf2jsonl/contract.html) | Record kinds, profiles, vocabularies, rules, the ambiguity register and the release history; records from every source (curated, BreedTrace, the three importers) side by side |
 
-Preview locally with `make site` and open `_site/index.html`. `make dashboard` writes the **simplified research
-view**: per-paper by default, showing only that paper's phenotype–gene–population relations, its complete
-evidence chains and its article package; switch to the full network for cross-paper deduplication and A/B/C
-confidence. Every other relation is counted but collapsed. Use `make dashboard-full` for the full paper
-dashboard. `make network-demo` runs the four-paper demo and rebuilds `dashboard.html`.
+Preview locally with `make site` and open `_site/index.html`. `make dashboard` writes the compact paper
+dashboard with records, loci, evidence, graph edges, sources, validation, and cross-paper trait aggregation.
+An ordinary dashboard request uses this view. For an explicit legacy or full dashboard request, use
+`make dashboard-full`. The phenotype–gene–population view uses `make dashboard-network`.
+`make network-demo` runs the four-paper network demo.
 The RBL1 association/primer demo is built with `make dashboard-rbl1`; it also writes
 [`dashboard.html`](dashboard.html) with field-level evidence, the source manifest and 14 checks. Run
 `make rbl1-aggregate` first to add four explicitly synthetic papers for the multi-paper overlay, including
@@ -205,7 +205,7 @@ breedtrace papers download --from out/papers/search.json --select 1,3 --library-
 
 Pass a downloaded PDF directly to `breedtrace prepare`.
 
-For an agent, specify the keywords, inclusive date range, maximum number of downloads, and existing library directories. To extract records and generate the full paper dashboard, pin `--schema-version 4.0.1` and `--profile pdf_extraction`. Keep the PDFs and extraction output in the repository directory being scanned, then run `python scripts/make_dashboard.py --scan out/papers --out out/paper-dashboard.html`.
+For an agent, specify the keywords, inclusive date range, maximum number of downloads, and existing library directories. Scan the directory containing the PDFs and extraction output with `python scripts/make_dashboard.py --scan out/papers --out out/paper-dashboard.html`. For data outside the repository, pass `--root` and use `--scan` to select directories below it.
 
 ## 🧪 Extract your own papers
 
@@ -319,12 +319,11 @@ for pdf in papers/*.pdf; do
 done
 
 bdc validate out/*/*.jsonl
-make dashboard-full     # full paper dashboard
+make dashboard          # compact paper dashboard
 ```
 
-`make dashboard` is the simplified phenotype–gene–population network; use `make dashboard-full` for all
-records, evidence and run history. The RBL1 multi-paper dashboard is a 4.0.0-specific view, not the default
-page for arbitrary papers.
+Use `make dashboard-full` for all records, evidence, and run history, or `make dashboard-network` for the
+phenotype–gene–population network. The RBL1 example uses its own `make dashboard-rbl1` entry point.
 
 ### 6. Can a conversation trigger this?
 

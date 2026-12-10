@@ -8,9 +8,8 @@ Two uses share this module:
 - `make dashboard` writes an untracked `dashboard.html` in the repository root that also covers local run
   directories. Rerun it after adding PDFs or running extraction.
 
-Both render site/pages/papers.html with the site's shell (scripts/site_shell.py); the local page gets a header
-that links into the repository instead of the other site pages. The HTML embeds its data so it works when
-opened directly, without a web server. Identical PDF bytes are
+The CLI defaults to the compact local view. Use --full for the full Papers view with run history.
+Both embed their data and use the site's design tokens. Identical PDF bytes are
 grouped by SHA-256; runs are never joined just because filenames match. A PDF that a run manifest lists as a
 supplement of its input is shown as a part of that paper, not as a paper of its own.
 """
@@ -364,7 +363,7 @@ def compare_runs(current, previous):
             'review_before': dict(before_review), 'review_after': dict(current.get('counts', {}).get('by_review', {}))}
 
 
-def build_data(root: Path = ROOT, scan=None):
+def build_data(root: Path = ROOT, scan=None, *, include_pages=True):
     root = root.resolve()
     pdfs, manifests, requests = _scan(root, scan)
     papers, diagnostics, contract_cache = {}, [], {}
@@ -381,6 +380,8 @@ def build_data(root: Path = ROOT, scan=None):
             continue
         paper['pdf_url'] = _url(root, path)
         paper['size_bytes'] = path.stat().st_size
+        if not include_pages:
+            continue
         try:
             from pypdf import PdfReader
             pdf = PdfReader(path)
@@ -510,6 +511,14 @@ def _linked_files(data):
     return sorted({unquote(u[2:]) for u in urls if isinstance(u, str) and u.startswith('./')})
 
 
+def _file_base(root: Path, destination: Path) -> str:
+    try:
+        relative = Path(os.path.relpath(root.resolve(), destination.parent.resolve())).as_posix()
+    except ValueError:  # Windows paths on different drives have no relative form.
+        return root.resolve().as_uri().rstrip('/') + '/'
+    return quote(relative, safe='/') + '/'
+
+
 def build(root: Path = ROOT, out: Path | None = None, scan=None, site: dict | None = None):
     """Write the dashboard. ``site`` is the site's metadata (scripts/make_site.py): the page then becomes the
     site's Papers page, self-contained under its own directory, with the files it links to copied next to it.
@@ -525,12 +534,25 @@ def build(root: Path = ROOT, out: Path | None = None, scan=None, site: dict | No
             shutil.copyfile(root / rel, target)
         page = {**data, 'site': site}
     else:
-        base = quote(os.path.relpath(root.resolve(), destination.parent.resolve()), safe='/') + '/'
-        # POSIX separators on every platform: the page links back to its own file.
-        self_href = quote(os.path.relpath(destination.resolve(), root.resolve()).replace(os.sep, '/'), safe='/')
+        base = _file_base(root, destination)
+        try:
+            self_href = quote(Path(os.path.relpath(destination.resolve(), root.resolve())).as_posix(), safe='/')
+        except ValueError:
+            self_href = destination.resolve().as_uri()
         page = {**data, 'site': {'version': data.get('version', '')},
                 'shell': {'mode': 'local', 'self': self_href, 'links': [list(x) for x in LOCAL_LINKS]}}
     destination.write_text(site_shell.render('papers', page, base=base), encoding='utf-8')
+    return destination, data
+
+
+def build_compact(root: Path = ROOT, out: Path | None = None, scan=None):
+    """Write the local literature dashboard with the latest run and links to its original files."""
+    from scripts.dashboard_compact import view
+
+    data = view(build_data(root, scan, include_pages=False))
+    destination = out or root / 'dashboard.html'
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(site_shell.render('papers_compact', data, base=_file_base(root, destination)), encoding='utf-8')
     return destination, data
 
 
@@ -539,6 +561,9 @@ if __name__ == '__main__':
     parser.add_argument('--root', type=Path, default=ROOT, help='repository to scan (includes ignored local run directories)')
     parser.add_argument('--out', type=Path, help='HTML output; defaults to an untracked dashboard.html in the repository root')
     parser.add_argument('--scan', action='append', metavar='DIR', help='only scan this subdirectory (repeatable)')
+    parser.add_argument('--full', action='store_true', help='render the full paper view with run history and exports')
     args = parser.parse_args()
-    destination, data = build(args.root, args.out, args.scan)
-    print(f'{destination}: {data["summary"]["papers"]} papers, {data["summary"]["runs"]} runs, {data["summary"]["records"]} latest-run records')
+    render = build if args.full else build_compact
+    destination, data = render(args.root, args.out, args.scan)
+    stats = data['summary'] if args.full else data['stats']
+    print(f'{destination}: {stats["papers"]} papers, {stats["records"]} latest-run records')

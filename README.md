@@ -46,9 +46,10 @@
 | [字段目录](https://atoz03.github.io/pdf2jsonl/fields.html) | **439 个字段**：含义、类型、JSON 示意、键角色、服务功能、功能分类标签（可多选）和来源 |
 | [规范](https://atoz03.github.io/pdf2jsonl/contract.html) | 记录类型、画像、受控词表、填写规则、歧义登记和版本历史；各来源（人工整理、BreedTrace、三种导入）的记录并排对照 |
 
-本地预览执行 `make site`，然后打开 `_site/index.html`。`make dashboard` 生成**简化研究视图**：
-默认逐篇查看，每篇只保留“表型—基因—种群”三元关系、完整证据链和文章包；可切换到全库大网，
-跨文去重并显示 A/B/C 置信。其他关系只计数、不展开。完整论文看板用 `make dashboard-full`。
+本地预览执行 `make site`，然后打开 `_site/index.html`。`make dashboard` 生成简版论文看板，展示提取记录、
+位点与标记、原文证据、图谱边、来源和校验，并可按性状查看多篇论文的支持记录。
+提示词“生成看板”使用这个新版。明确要求“旧版”或“复杂版”时，使用 `make dashboard-full`。
+表型—基因—种群研究视图用 `make dashboard-network`。
 `make network-demo` 会跑四篇合成论文的 demo 并重建 `dashboard.html`。
 RBL1 关联事件 / 引物序列 demo 用 `make dashboard-rbl1`，同样生成根目录
 [`dashboard.html`](dashboard.html)，包含字段级证据、来源清单和 14 项校验。多文聚合 demo 先运行
@@ -193,7 +194,7 @@ breedtrace papers download --from out/papers/search.json --select 1,3 --library-
 
 下载后的 PDF 可以直接交给 `breedtrace prepare`。
 
-给 Agent 时，写明关键词、起止年份（含两端）、下载上限和查重目录。需要抽取并生成完整论文看板时，指定 `--schema-version 4.0.1` 和 `--profile pdf_extraction`，把 PDF 与抽取输出放在仓库内的扫描目录中。生成看板时用 `python scripts/make_dashboard.py --scan out/papers --out out/paper-dashboard.html`。
+给 Agent 时，写明关键词、起止年份（含两端）、下载上限和查重目录。将 PDF 与抽取输出放在扫描目录中，运行 `python scripts/make_dashboard.py --scan out/papers --out out/paper-dashboard.html`。演示数据在仓库外时，用 `--root` 指定数据根目录，并用 `--scan` 选取其下的输入和运行结果。
 
 ## 🧪 用你自己的论文抽取
 
@@ -317,11 +318,11 @@ done
 
 ```bash
 bdc validate out/*/*.jsonl
-make dashboard-full     # 生成完整论文看板 dashboard.html
+make dashboard          # 生成简版论文看板 dashboard.html
 ```
 
-`make dashboard` 是只保留表型—基因—种群的简化关系网；查看完整记录、证据和运行历史用
-`make dashboard-full`。RBL1 的多文聚合 dashboard 是 4.0.0 的专门视图，不是任意论文的默认页面。
+查看完整记录、证据和运行历史用 `make dashboard-full`。按表型、基因和种群浏览关系网用
+`make dashboard-network`。RBL1 示例使用独立的 `make dashboard-rbl1` 入口。
 
 ### 6. 什么情况下可以直接对话触发
 

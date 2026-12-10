@@ -135,6 +135,27 @@ def test_supplement_listed_by_a_run_is_a_part_not_a_paper(root, tmp_path):
     assert './synthetic_rice_heat.supplement.pdf' in ['./'+x for x in dashboard._linked_files(data)]
 
 
+def test_compact_dashboard_groups_papers_by_trait_and_links_to_artifacts(root, tmp_path):
+    data_root = tmp_path / 'batch'
+    path, manifest, _ = sample_run(root, data_root)
+    pdf = data_root / 'paper.pdf'
+    shutil.copyfile(root / 'examples/papers/synthetic_rice_qtl.pdf', pdf)
+    manifest['input']['sha256'] = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    write_json(path, manifest)
+    manifest['input'] = {'file_name': 'other.pdf', 'sha256': 'b' * 64}
+    write_json(path.with_name('other.manifest.json'), manifest)
+
+    document, data = dashboard.build_compact(data_root, tmp_path / 'preview/dashboard.html')
+
+    assert data['stats']['papers'] == 2 and data['stats']['shared'] == 1
+    [trait] = data['traits']
+    assert sorted(trait['members']) == [(0, [0]), (1, [0])]
+    assert sorted(p['files']['pdf'] or '' for p in data['papers']) == ['', './paper.pdf']
+    assert all(p['files']['records'] == './runs/current/paper.jsonl' for p in data['papers'])
+    html = document.read_text(encoding='utf-8')
+    assert '<base href="../batch/">' in html and 'id="aggregate-overlay"' in html
+
+
 def verified_run(root, tmp_path):
     """The checked-in example run plus the `bdc verify apply` outputs placed beside its records."""
     out = tmp_path/'out'; out.mkdir()
